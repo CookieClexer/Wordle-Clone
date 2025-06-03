@@ -26,7 +26,7 @@ public class IT_main extends Application
         stage.show();
 
         Button[] keys = new Button[26];
-        char[] keysChar = { 'Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O', //todo fix german spelling
+        char[] keysChar = { 'Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O',
                             'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K',
                             'L', 'Y', 'X', 'C', 'V', 'B', 'N', 'M'};
 
