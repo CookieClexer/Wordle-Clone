@@ -34,17 +34,32 @@ public class IT_main extends Application
             keys[i] = new Button(String.valueOf(keysChar[i]));
         }
 
-        HBox row1 = new HBox(keys[0], keys[1], keys[2], keys[3], keys[4], keys[5], keys[6], keys[7], keys[8]);
+        int index = 0, row1Lenght = 9, row2Lenght = 8, row3Lenght = 9;
+
+
+        HBox row1 = new HBox();
+        for(int i = 0; i < row1Lenght; i++) {
+            row1.getChildren().add(keys[index]);
+            index ++;
+        }
         row1.setAlignment(Pos.CENTER);
         row1.setPadding(new Insets(15));
         row1.setSpacing(10);
 
-        HBox row2 = new HBox(keys[9], keys[10], keys[11], keys[12], keys[13], keys[14], keys[15], keys[16], keys[17]);
+        HBox row2 = new HBox();
+        for(int i = 0; i < row2Lenght; i++) {
+            row2.getChildren().add(keys[index]);
+            index ++;
+        }
         row2.setAlignment(Pos.CENTER);
         row2.setPadding(new Insets(15));
         row2.setSpacing(10);
 
-        HBox row3 = new HBox(keys[18], keys[19], keys[20], keys[21], keys[22], keys[23], keys[24], keys[25]);
+        HBox row3 = new HBox();
+        for(int i = 0; i < row3Lenght; i++) {
+            row3.getChildren().add(keys[index]);
+            index ++;
+        }
         row3.setAlignment(Pos.CENTER);
         row3.setPadding(new Insets(15));
         row3.setSpacing(10);
