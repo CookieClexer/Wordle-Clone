@@ -1,5 +1,6 @@
 package com.itproject.itproject;
 
+import javafx.geometry.Rectangle2D;
 import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.geometry.Insets;
@@ -11,20 +12,35 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
+import org.w3c.dom.css.Rect;
 
 import java.io.IOException;
 
 public class IT_main extends Application
 {
+    IT_auth auth = new IT_auth();
+    IT_constants constants = new IT_constants();
+
     @Override
     public void start(Stage stage) throws IOException
     {
+
+
+        auth.auth();
+
+        System.out.printf("Username: %s\n", auth.getUsername());
         BorderPane pane = new BorderPane();
         Scene scene = new Scene(pane);
 
         stage.setScene(scene);
         stage.show();
+
+        setSize(stage, scene);
+
+
+
 
         Label inputLabel = new Label();
         inputLabel.setAlignment(Pos.CENTER);
@@ -43,7 +59,7 @@ public class IT_main extends Application
         int index = 0, row1Length = 9, row2Length = 8, row3Length = 9;
 
 
-        HBox row1 = new HBox();a
+        HBox row1 = new HBox();
         for(int i = 0; i < row1Length; i++) {
             row1.getChildren().add(keys[index]);
             index++;
@@ -101,6 +117,27 @@ public class IT_main extends Application
                 }
             });
         }
+    }
+
+    public void setSize(Stage st, Scene sc) //set window size and position
+    {
+        st.setWidth(constants.wW);
+        st.setHeight(constants.wH);
+
+        // Set the minimum and maximum size of the window
+        st.setMinWidth(constants.wW);
+        st.setMinHeight(constants.wH);
+        st.setMaxWidth(constants.wW);
+        st.setMaxHeight(constants.wH);
+
+        //logic trash fix it
+        Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
+        double x = bounds.getMinX() + (bounds.getWidth() - sc.getWidth()) * 0.3;
+        double y = bounds.getMinY() + (bounds.getHeight() - sc.getHeight()) * 0.7;
+        st.setX(x);
+        st.setY(y);
+
+
     }
     public static void main(String[] args)
     {
