@@ -43,9 +43,8 @@ public class IT_main extends Application
         int index = 0, row1Length = 9, row2Length = 8, row3Length = 9;
 
 
-        HBox row1 = new HBox();
-        for (int i = 0; i < row1Length; i++)
-        {
+        HBox row1 = new HBox();a
+        for(int i = 0; i < row1Length; i++) {
             row1.getChildren().add(keys[index]);
             index++;
         }
@@ -54,8 +53,7 @@ public class IT_main extends Application
         row1.setSpacing(10);
 
         HBox row2 = new HBox();
-        for (int i = 0; i < row2Length; i++)
-        {
+        for(int i = 0; i < row2Length; i++) {
             row2.getChildren().add(keys[index]);
             index++;
         }
@@ -64,8 +62,7 @@ public class IT_main extends Application
         row2.setSpacing(10);
 
         HBox row3 = new HBox();
-        for (int i = 0; i < row3Length; i++)
-        {
+        for(int i = 0; i < row3Length; i++) {
             row3.getChildren().add(keys[index]);
             index++;
         }
