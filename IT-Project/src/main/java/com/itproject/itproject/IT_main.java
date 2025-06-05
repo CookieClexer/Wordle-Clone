@@ -6,6 +6,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
@@ -25,22 +26,27 @@ public class IT_main extends Application
         stage.setScene(scene);
         stage.show();
 
-        Button[] keys = new Button[26];
-        char[] keysChar = { 'Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O',
-                            'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K',
-                            'L', 'Y', 'X', 'C', 'V', 'B', 'N', 'M'};
+        Label inputLabel = new Label();
+        inputLabel.setAlignment(Pos.CENTER);
+        inputLabel.setPadding(new Insets(40));
 
-        for(int i = 0; i < keysChar.length; i++){
+        Button[] keys = new Button[26];
+        char[] keysChar = {'Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O',
+                'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K',
+                'L', 'Y', 'X', 'C', 'V', 'B', 'N', 'M'};
+
+        for (int i = 0; i < keysChar.length; i++)
+        {
             keys[i] = new Button(String.valueOf(keysChar[i]));
         }
 
         int index = 0, row1Length = 9, row2Length = 8, row3Length = 9;
 
 
-        HBox row1 = new HBox();
+        HBox row1 = new HBox();a
         for(int i = 0; i < row1Length; i++) {
             row1.getChildren().add(keys[index]);
-            index ++;
+            index++;
         }
         row1.setAlignment(Pos.CENTER);
         row1.setPadding(new Insets(15));
@@ -49,7 +55,7 @@ public class IT_main extends Application
         HBox row2 = new HBox();
         for(int i = 0; i < row2Length; i++) {
             row2.getChildren().add(keys[index]);
-            index ++;
+            index++;
         }
         row2.setAlignment(Pos.CENTER);
         row2.setPadding(new Insets(15));
@@ -58,35 +64,44 @@ public class IT_main extends Application
         HBox row3 = new HBox();
         for(int i = 0; i < row3Length; i++) {
             row3.getChildren().add(keys[index]);
-            index ++;
+            index++;
         }
         row3.setAlignment(Pos.CENTER);
         row3.setPadding(new Insets(15));
         row3.setSpacing(10);
 
-        VBox V1 = new VBox(row1, row2, row3);
+        VBox V1 = new VBox(inputLabel, row1, row2, row3);
         V1.setAlignment(Pos.CENTER);
         V1.setPadding(new Insets(15));
         V1.setSpacing(10);
 
         pane.setCenter(V1);
 
-        for (int i = 0; i < keys.length; i++) {
+        for (int i = 0; i < keys.length; i++)
+        {
             int finalI = i;
             keys[i].setOnAction(e ->
-                    System.out.println(keysChar[finalI]));
-        }
-
-        scene.setOnKeyPressed(new EventHandler<KeyEvent>()
-        {
-            @Override
-            public void handle(KeyEvent keyEvent)
             {
-                System.out.println(keyEvent.getCode());
-            }
-        });
-    }
+                if (inputLabel.getText().isEmpty())
+                {
+                    inputLabel.setText(String.valueOf(keysChar[finalI]));
+                } else
+                {
+                    String inPrev = inputLabel.getText();
+                    inputLabel.setText(inPrev + String.valueOf(keysChar[finalI]));
+                }
+            });
 
+            scene.setOnKeyPressed(new EventHandler<KeyEvent>()
+            {
+                @Override
+                public void handle(KeyEvent keyEvent)
+                {
+                    System.out.println(keyEvent.getCode());
+                }
+            });
+        }
+    }
     public static void main(String[] args)
     {
         launch();
