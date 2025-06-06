@@ -14,6 +14,8 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import java.util.HashMap;
+import java.util.Map;
 import org.w3c.dom.css.Rect;
 
 import java.io.IOException;
@@ -47,9 +49,16 @@ public class IT_main extends Application
         inputLabel.setPadding(new Insets(40));
 
         Button[] keys = new Button[26];
-        char[] keysChar = {'Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O',
+        char[] keysChar = { 'Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O',
                 'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K',
                 'L', 'Y', 'X', 'C', 'V', 'B', 'N', 'M'};
+
+        Map<String, Integer> keyMap = new HashMap<>();
+        for(int i = 0; i < 26; i++) {
+            keyMap.put(String.valueOf(keysChar[i]), i);
+        }
+
+        System.out.println(keyMap);
 
         for (int i = 0; i < keysChar.length; i++)
         {
@@ -101,7 +110,7 @@ public class IT_main extends Application
                 if (inputLabel.getText().isEmpty())
                 {
                     inputLabel.setText(String.valueOf(keysChar[finalI]));
-                } else
+                } else if(inputLabel.getText().length() < 5)
                 {
                     String inPrev = inputLabel.getText();
                     inputLabel.setText(inPrev + String.valueOf(keysChar[finalI]));
