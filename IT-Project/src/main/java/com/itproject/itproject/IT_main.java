@@ -25,6 +25,9 @@ public class IT_main extends Application
     IT_auth auth = new IT_auth();
     IT_constants constants = new IT_constants();
 
+    private int keyboardInput;
+    private boolean keyPressed = false;
+
     @Override
     public void start(Stage stage) throws IOException
     {
@@ -102,13 +105,32 @@ public class IT_main extends Application
 
         pane.setCenter(V1);
 
+
+        scene.setOnKeyPressed(new EventHandler<KeyEvent>()
+        {
+            @Override
+            public void handle(KeyEvent keyEvent)
+            {
+                System.out.println(keyEvent.getCode());
+                keyboardInput = keyMap.get(keyEvent.getCode().toString());
+                System.out.printf("%d\n", keyboardInput);
+
+                keyPressed = true;
+
+
+            }
+        });
+
+
         for (int i = 0; i < keys.length; i++)
         {
             int finalI = i;
+
             keys[i].setOnAction(e ->
             {
                 if (inputLabel.getText().isEmpty())
                 {
+
                     inputLabel.setText(String.valueOf(keysChar[finalI]));
                 } else if(inputLabel.getText().length() < 5)
                 {
@@ -117,14 +139,30 @@ public class IT_main extends Application
                 }
             });
 
-            scene.setOnKeyPressed(new EventHandler<KeyEvent>()
+            keys[i].setOnKeyPressed(new EventHandler<KeyEvent>()
             {
                 @Override
                 public void handle(KeyEvent keyEvent)
                 {
-                    System.out.println(keyEvent.getCode());
+                    if (inputLabel.getText().isEmpty())
+                    {
+                        keyboardInput = keyMap.get(keyEvent.getCode().toString());
+
+                        inputLabel.setText(String.valueOf(keysChar[keyboardInput]));
+                    } else if(inputLabel.getText().length() < 5)
+                    {
+                        keyboardInput = keyMap.get(keyEvent.getCode().toString());
+
+                        String inPrev = inputLabel.getText();
+                        inputLabel.setText(inPrev + String.valueOf(keysChar[keyboardInput]));
+                    }
+
+
+
                 }
             });
+
+
         }
     }
 
