@@ -26,11 +26,9 @@ public class IT_main extends Application
     IT_constants constants = new IT_constants();
 
     private int keyboardInput;
-    private boolean keyPressed = false;
 
     @Override
-    public void start(Stage stage) throws IOException
-    {
+    public void start(Stage stage) throws IOException {
 
 
         auth.auth();
@@ -45,26 +43,23 @@ public class IT_main extends Application
         setSize(stage, scene);
 
 
-
-
         Label inputLabel = new Label();
         inputLabel.setAlignment(Pos.CENTER);
         inputLabel.setPadding(new Insets(40));
 
         Button[] keys = new Button[26];
-        char[] keysChar = { 'Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O',
+        char[] keysChar = {'Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O',
                 'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K',
                 'L', 'Y', 'X', 'C', 'V', 'B', 'N', 'M'};
 
         Map<String, Integer> keyMap = new HashMap<>();
-        for(int i = 0; i < 26; i++) {
+        for (int i = 0; i < 26; i++) {
             keyMap.put(String.valueOf(keysChar[i]), i);
         }
 
         System.out.println(keyMap);
 
-        for (int i = 0; i < keysChar.length; i++)
-        {
+        for (int i = 0; i < keysChar.length; i++) {
             keys[i] = new Button(String.valueOf(keysChar[i]));
         }
 
@@ -72,7 +67,7 @@ public class IT_main extends Application
 
 
         HBox row1 = new HBox();
-        for(int i = 0; i < row1Length; i++) {
+        for (int i = 0; i < row1Length; i++) {
             row1.getChildren().add(keys[index]);
             index++;
         }
@@ -81,7 +76,7 @@ public class IT_main extends Application
         row1.setSpacing(10);
 
         HBox row2 = new HBox();
-        for(int i = 0; i < row2Length; i++) {
+        for (int i = 0; i < row2Length; i++) {
             row2.getChildren().add(keys[index]);
             index++;
         }
@@ -90,7 +85,7 @@ public class IT_main extends Application
         row2.setSpacing(10);
 
         HBox row3 = new HBox();
-        for(int i = 0; i < row3Length; i++) {
+        for (int i = 0; i < row3Length; i++) {
             row3.getChildren().add(keys[index]);
             index++;
         }
@@ -106,20 +101,15 @@ public class IT_main extends Application
         pane.setCenter(V1);
 
 
-        scene.setOnKeyPressed(new EventHandler<KeyEvent>()
-        {
+
+        scene.setOnKeyPressed(new EventHandler<KeyEvent>() {
             @Override
-            public void handle(KeyEvent keyEvent)
-            {
-                System.out.println(keyEvent.getCode());
+            public void handle(KeyEvent keyEvent) {
                 keyboardInput = keyMap.get(keyEvent.getCode().toString());
-                System.out.printf("%d\n", keyboardInput);
-
-                keyPressed = true;
-
-
+                System.out.printf("Key pressed: %s (%d)\n", keyEvent.getCode(), keyboardInput);
             }
         });
+
 
 
         for (int i = 0; i < keys.length; i++)
@@ -155,6 +145,10 @@ public class IT_main extends Application
 
                         String inPrev = inputLabel.getText();
                         inputLabel.setText(inPrev + String.valueOf(keysChar[keyboardInput]));
+
+                        String inLabel = inputLabel.getText().toString();
+
+                        System.out.printf("inLabel: %s\n", inLabel);
                     }
 
 
@@ -163,7 +157,10 @@ public class IT_main extends Application
             });
 
 
+
+
         }
+
     }
 
     public void setSize(Stage st, Scene sc) //set window size and position
