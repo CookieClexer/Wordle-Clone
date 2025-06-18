@@ -26,6 +26,7 @@ public class IT_main extends Application
     IT_constants constants = new IT_constants();
 
     private int keyboardInput;
+    private String wordInput;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -146,20 +147,41 @@ public class IT_main extends Application
                         String inPrev = inputLabel.getText();
                         inputLabel.setText(inPrev + String.valueOf(keysChar[keyboardInput]));
 
-                        String inLabel = inputLabel.getText().toString();
+                        if (inputLabel.getText().length() == 5)
+                        {
+                            wordInput = inputLabel.getText().toString();
+                            System.out.printf("inLabel: %s\n", wordInput);
 
-                        System.out.printf("inLabel: %s\n", inLabel);
+                            boolean actualWord = false;
+                            for (int k = 0; k < constants.words.length; k++)
+                            {
+                                if (actualWord)
+                                    break;
+                                if (wordInput.equals(constants.words[k]))
+                                    actualWord = true;
+
+                            }
+
+                            if (actualWord)
+                                System.out.printf("Word found\n");
+                            else
+                                System.out.printf("Word not found\n");
+                        }
+
+
+
                     }
-
-
-
                 }
             });
 
 
 
 
+
+
+
         }
+
 
     }
 

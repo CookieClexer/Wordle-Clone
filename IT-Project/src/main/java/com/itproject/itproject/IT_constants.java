@@ -1,9 +1,13 @@
 package com.itproject.itproject;
 
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class IT_constants
 {
     public static final double wW = 1280; // windowWidth
     public static final double wH = 900; // windowHeigth
+    public static final String[] words = {"TESTE", "YORGE"}; // test array (Wort Speicher)
     //public static final double
 }
