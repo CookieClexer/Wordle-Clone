@@ -7,6 +7,8 @@ public class IT_auth
     private String username;
     private String password;
 
+    public void setUsername(String usn) { username = usn; };
+
     public String getUsername()
     {
         return username;
