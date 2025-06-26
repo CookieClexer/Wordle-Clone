@@ -54,6 +54,7 @@ public class IT_main extends Application
                             'L', 'Y', 'X', 'C', 'V', 'B', 'N', 'M'};
 
         Button backspace = new Button("⌫");
+        Button enter = new Button("↵");
 
         Map<String, Integer> keyMap = new HashMap<>();
         for (int i = 0; i < 26; i++) {
@@ -84,6 +85,7 @@ public class IT_main extends Application
             row2.getChildren().add(keys[index]);
             index++;
         }
+        row2.getChildren().add(enter);
         row2.setAlignment(Pos.CENTER);
         row2.setPadding(new Insets(15));
         row2.setSpacing(10);
@@ -123,6 +125,11 @@ public class IT_main extends Application
            }
         });
 
+        enter.setOnAction(actionEvent ->
+        {
+            System.out.println("Enter Triggered");
+        });
+
         for (int i = 0; i < keys.length; i++)
         {
             int finalI = i;
@@ -148,12 +155,16 @@ public class IT_main extends Application
                     {
                         backspace.fire();
                     }
-                    else if (inputLabel.getText().isEmpty())
+                    else if(keyEvent.getCode().toString() == "ENTER")
+                    {
+                        enter.fire();
+                    }
+                    else if (inputLabel.getText().isEmpty() && new String(keysChar).contains(keyEvent.getText()))
                     {
                         keyboardInput = keyMap.get(keyEvent.getCode().toString());
 
                         inputLabel.setText(String.valueOf(keysChar[keyboardInput]));
-                    } else if(inputLabel.getText().length() < 5)
+                    } else if(inputLabel.getText().length() < 5 && new String(keysChar).contains(keyEvent.getText()))
                     {
                         keyboardInput = keyMap.get(keyEvent.getCode().toString());
 
@@ -162,7 +173,7 @@ public class IT_main extends Application
 
                         if (inputLabel.getText().length() == 5)
                         {
-                            wordInput = inputLabel.getText().toString();
+                            wordInput = inputLabel.getText();
                             System.out.printf("inLabel: %s\n", wordInput);
 
                             boolean actualWord = false;
