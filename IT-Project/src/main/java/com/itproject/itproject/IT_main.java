@@ -31,7 +31,7 @@ public class IT_main extends Application
     @Override
     public void start(Stage stage) throws IOException {
 
-
+        auth.setUsername("Test");
         auth.auth();
 
         System.out.printf("Username: %s\n", auth.getUsername());
