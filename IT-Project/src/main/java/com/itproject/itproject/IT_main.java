@@ -16,6 +16,10 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import java.util.HashMap;
 import java.util.Map;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.net.URI;
 import org.w3c.dom.css.Rect;
 
 import java.io.IOException;
@@ -28,11 +32,28 @@ public class IT_main extends Application
     private int keyboardInput;
     private String wordInput;
 
-    @Override
-    public void start(Stage stage) throws IOException {
 
+
+    @Override
+    public void start(Stage stage) throws IOException, InterruptedException {
+
+        HttpClient client = HttpClient.newHttpClient();
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("https://random-word-api.herokuapp.com/word?length=5"))
+                .GET()
+                .build();
+
+        try
+        {
+            HttpResponse<String> randomBody = client.send(request, HttpResponse.BodyHandlers.ofString());
+            String responseBody = randomBody.body();
+            System.out.printf("API Response: %s\n", responseBody);
+        } catch (IOException | InterruptedException e)
+        {
+            e.printStackTrace();
+        }
         auth.setUsername("Test");
-        auth.auth();
+
 
         System.out.printf("Username: %s\n", auth.getUsername());
         BorderPane pane = new BorderPane();
@@ -42,6 +63,8 @@ public class IT_main extends Application
         stage.show();
 
         setSize(stage, scene);
+
+        auth.auth(stage, scene);
 
 
         Label inputLabel = new Label();
