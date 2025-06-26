@@ -49,9 +49,11 @@ public class IT_main extends Application
         inputLabel.setPadding(new Insets(40));
 
         Button[] keys = new Button[26];
-        char[] keysChar = {'Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O',
-                'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K',
-                'L', 'Y', 'X', 'C', 'V', 'B', 'N', 'M'};
+        char[] keysChar = { 'Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O',
+                            'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K',
+                            'L', 'Y', 'X', 'C', 'V', 'B', 'N', 'M'};
+
+        Button backspace = new Button("⌫");
 
         Map<String, Integer> keyMap = new HashMap<>();
         for (int i = 0; i < 26; i++) {
@@ -72,6 +74,7 @@ public class IT_main extends Application
             row1.getChildren().add(keys[index]);
             index++;
         }
+        row1.getChildren().add(backspace);
         row1.setAlignment(Pos.CENTER);
         row1.setPadding(new Insets(15));
         row1.setSpacing(10);
@@ -111,7 +114,14 @@ public class IT_main extends Application
             }
         });
 
-
+        backspace.setOnAction(actionEvent ->
+        {
+           if (!inputLabel.getText().trim().isEmpty())
+           {
+               String input = inputLabel.getText();
+               inputLabel.setText((input.substring(0, input.length()-1)).strip());
+           }
+        });
 
         for (int i = 0; i < keys.length; i++)
         {
@@ -121,7 +131,6 @@ public class IT_main extends Application
             {
                 if (inputLabel.getText().isEmpty())
                 {
-
                     inputLabel.setText(String.valueOf(keysChar[finalI]));
                 } else if(inputLabel.getText().length() < 5)
                 {
@@ -135,7 +144,11 @@ public class IT_main extends Application
                 @Override
                 public void handle(KeyEvent keyEvent)
                 {
-                    if (inputLabel.getText().isEmpty())
+                    if(keyEvent.getCode().toString() == "BACK_SPACE")
+                    {
+                        backspace.fire();
+                    }
+                    else if (inputLabel.getText().isEmpty())
                     {
                         keyboardInput = keyMap.get(keyEvent.getCode().toString());
 
