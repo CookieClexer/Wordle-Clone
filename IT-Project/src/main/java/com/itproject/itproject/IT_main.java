@@ -159,12 +159,12 @@ public class IT_main extends Application
                     {
                         enter.fire();
                     }
-                    else if (inputLabel.getText().isEmpty() && new String(keysChar).contains(keyEvent.getText()))
+                    else if (inputLabel.getText().isEmpty())
                     {
                         keyboardInput = keyMap.get(keyEvent.getCode().toString());
 
                         inputLabel.setText(String.valueOf(keysChar[keyboardInput]));
-                    } else if(inputLabel.getText().length() < 5 && new String(keysChar).contains(keyEvent.getText()))
+                    } else if(inputLabel.getText().length() < 5)
                     {
                         keyboardInput = keyMap.get(keyEvent.getCode().toString());
 
