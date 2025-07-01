@@ -59,6 +59,7 @@ public class IT_main extends Application
         BorderPane pane = new BorderPane();
         Scene scene = new Scene(pane);
 
+        scene.getRoot().requestFocus();
         stage.setScene(scene);
         stage.show();
 
@@ -79,6 +80,9 @@ public class IT_main extends Application
         Button backspace = new Button("⌫");
         Button enter = new Button("↵");
 
+        enter.setFocusTraversable(false);
+        backspace.setFocusTraversable(false);
+
         Map<String, Integer> keyMap = new HashMap<>();
         for (int i = 0; i < 26; i++) {
             keyMap.put(String.valueOf(keysChar[i]), i);
@@ -88,6 +92,7 @@ public class IT_main extends Application
 
         for (int i = 0; i < keysChar.length; i++) {
             keys[i] = new Button(String.valueOf(keysChar[i]));
+            keys[i].setFocusTraversable(false);
         }
 
         int index = 0, row1Length = 9, row2Length = 8, row3Length = 9;
@@ -169,7 +174,7 @@ public class IT_main extends Application
                 }
             });
 
-            keys[i].setOnKeyPressed(new EventHandler<KeyEvent>()
+            scene.setOnKeyPressed(new EventHandler<KeyEvent>()
             {
                 @Override
                 public void handle(KeyEvent keyEvent)
@@ -185,7 +190,6 @@ public class IT_main extends Application
                     else if (inputLabel.getText().isEmpty())
                     {
                         keyboardInput = keyMap.get(keyEvent.getCode().toString());
-
                         inputLabel.setText(String.valueOf(keysChar[keyboardInput]));
                     } else if(inputLabel.getText().length() < 5)
                     {
@@ -214,22 +218,10 @@ public class IT_main extends Application
                             else
                                 System.out.printf("Word not found\n");
                         }
-
-
-
                     }
                 }
             });
-
-
-
-
-
-
-
         }
-
-
     }
 
     public void setSize(Stage st, Scene sc) //set window size and position
