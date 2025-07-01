@@ -49,6 +49,7 @@ public class IT_main extends Application
         Scene scene = new Scene(pane);
 
         scene.getRoot().requestFocus();
+        scene.getStylesheets().add("./style.css");
         stage.setScene(scene);
         stage.show();
 
@@ -122,17 +123,7 @@ public class IT_main extends Application
         V1.setSpacing(10);
 
         pane.setCenter(V1);
-
-
-
-        scene.setOnKeyPressed(new EventHandler<KeyEvent>() {
-            @Override
-            public void handle(KeyEvent keyEvent) {
-                keyboardInput = keyMap.get(keyEvent.getCode().toString());
-                System.out.printf("Key pressed: %s (%d)\n", keyEvent.getCode(), keyboardInput);
-            }
-        });
-
+        pane.getStyleClass().add("test");
         backspace.setOnAction(actionEvent ->
         {
            if (!inputLabel.getText().trim().isEmpty())
@@ -168,6 +159,9 @@ public class IT_main extends Application
                 @Override
                 public void handle(KeyEvent keyEvent)
                 {
+                    keyboardInput = keyMap.get(keyEvent.getCode().toString());
+                    System.out.printf("Key pressed: %s (%d)\n", keyEvent.getCode(), keyboardInput);
+
                     if(keyEvent.getCode().toString() == "BACK_SPACE")
                     {
                         backspace.fire();
