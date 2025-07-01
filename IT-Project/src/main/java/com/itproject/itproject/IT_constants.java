@@ -8,6 +8,7 @@ public class IT_constants
 {
     public static final double wW = 1280; // windowWidth
     public static final double wH = 900; // windowHeigth
-    public static final String[] words = {"TESTE", "YORGE"}; // test array (Wort Speicher)
+    public static final String[] localWordArray = {"TESTE", "YORGE"}; // local word array (Wort Speicher)
+    public static final int localWordArraySize = 2;
     //public static final double
 }

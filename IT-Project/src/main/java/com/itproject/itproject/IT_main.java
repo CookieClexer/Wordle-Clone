@@ -28,6 +28,7 @@ public class IT_main extends Application
 {
     IT_auth auth = new IT_auth();
     IT_constants constants = new IT_constants();
+    IT_api api = new IT_api();
 
     private int keyboardInput;
     private String wordInput;
@@ -37,21 +38,9 @@ public class IT_main extends Application
     @Override
     public void start(Stage stage) throws IOException, InterruptedException {
 
-        HttpClient client = HttpClient.newHttpClient();
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("https://random-word-api.herokuapp.com/word?length=5"))
-                .GET()
-                .build();
 
-        try
-        {
-            HttpResponse<String> randomBody = client.send(request, HttpResponse.BodyHandlers.ofString());
-            String responseBody = randomBody.body();
-            System.out.printf("API Response: %s\n", responseBody);
-        } catch (IOException | InterruptedException e)
-        {
-            e.printStackTrace();
-        }
+        String testWord = api.getWord();
+        System.out.printf("Generated Word: %s\n", testWord);
         auth.setUsername("Test");
 
 
@@ -199,7 +188,7 @@ public class IT_main extends Application
                             wordInput = inputLabel.getText();
                             System.out.printf("inLabel: %s\n", wordInput);
 
-                            boolean actualWord = false;
+                            /*boolean actualWord = false;
                             for (int k = 0; k < constants.words.length; k++)
                             {
                                 if (actualWord)
@@ -212,7 +201,7 @@ public class IT_main extends Application
                             if (actualWord)
                                 System.out.printf("Word found\n");
                             else
-                                System.out.printf("Word not found\n");
+                                System.out.printf("Word not found\n");words*/
                         }
 
 
