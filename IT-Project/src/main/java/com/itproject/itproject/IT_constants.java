@@ -15,5 +15,4 @@ public class IT_constants
             "dizzy", "shiny", "chalk", "quirk", "spine", "float", "blush", "pride", "twist", "dwell",
             "boast", "flock", "mimic", "beard", "reign", "pouch", "skull", "amber", "creek", "spore"}; // local word array (Wort Speicher)
     public static final int localWordArraySize = localWordArray.length;
-    //public static final double
 }
