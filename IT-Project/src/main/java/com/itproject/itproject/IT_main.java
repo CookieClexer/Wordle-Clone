@@ -206,10 +206,16 @@ public class IT_main extends Application
 
                             } */
 
-                            if (actualWord)
-                                System.out.printf("Word found\n");
+                            if (!wordInput.equals(testWord)) // wenn nicht richtiges wort schau ob echtes wort
+                            {
+                                System.out.printf("WORD not GUESSED!\n");
+                                if (actualWord)
+                                    System.out.printf("Word found\n");
+                                else
+                                    System.out.printf("Word not found\n");
+                            }
                             else
-                                System.out.printf("Word not found\n");
+                                System.out.printf("WORD GUESSED!\n");
                         }
                     }
                 }

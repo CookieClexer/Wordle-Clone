@@ -40,6 +40,8 @@ public class IT_api
 
         }
 
+        generatedWord = generatedWord.toUpperCase();
+
         return generatedWord;
     }
 
