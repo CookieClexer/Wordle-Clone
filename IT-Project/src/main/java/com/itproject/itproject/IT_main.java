@@ -32,6 +32,7 @@ public class IT_main extends Application
 
     private int keyboardInput;
     private String wordInput;
+    private char[] guessedWord = new char[5];
 
 
 
@@ -136,6 +137,42 @@ public class IT_main extends Application
         enter.setOnAction(actionEvent ->
         {
             System.out.println("Enter Triggered");
+
+            boolean actualWord;
+            try
+            {
+                actualWord = api.checkWord(wordInput);
+            } catch (IOException e)
+            {
+                throw new RuntimeException(e);
+            } catch (InterruptedException e)
+            {
+                throw new RuntimeException(e);
+            }
+
+            if (!wordInput.equals(testWord)) // wenn nicht richtiges wort schau ob echtes wort
+            {
+                System.out.printf("WORD not GUESSED!\n");
+                if (actualWord)
+                {
+                    System.out.printf("Word found\n");
+                    for (int i = 0; i < wordInput.length(); i++)
+                    {
+                        if (wordInput.charAt(i) == testWord.charAt(i))
+                        {
+                            guessedWord[i] = wordInput.charAt(i);
+                        }
+                    }
+                    System.out.printf("guessedWord: %s\n", guessedWord);
+                }
+                else
+                {
+                    System.out.printf("Word not found\n");
+
+                }
+            }
+            else
+                System.out.printf("WORD GUESSED!\n");
         });
 
         for (int i = 0; i < keys.length; i++)
@@ -186,17 +223,7 @@ public class IT_main extends Application
                             wordInput = inputLabel.getText();
                             System.out.printf("inLabel: %s\n", wordInput);
 
-                            boolean actualWord;
-                            try
-                            {
-                                actualWord = api.checkWord(wordInput);
-                            } catch (IOException e)
-                            {
-                                throw new RuntimeException(e);
-                            } catch (InterruptedException e)
-                            {
-                                throw new RuntimeException(e);
-                            }
+
                             /*for (int k = 0; k < constants.words.length; k++)
                             {
                                 if (actualWord)
@@ -206,16 +233,8 @@ public class IT_main extends Application
 
                             } */
 
-                            if (!wordInput.equals(testWord)) // wenn nicht richtiges wort schau ob echtes wort
-                            {
-                                System.out.printf("WORD not GUESSED!\n");
-                                if (actualWord)
-                                    System.out.printf("Word found\n");
-                                else
-                                    System.out.printf("Word not found\n");
-                            }
-                            else
-                                System.out.printf("WORD GUESSED!\n");
+
+
                         }
                     }
                 }
