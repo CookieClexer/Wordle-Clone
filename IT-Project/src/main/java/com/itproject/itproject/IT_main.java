@@ -35,29 +35,24 @@ public class IT_main extends Application
     private char[] guessedWord = new char[5];
 
 
-
     @Override
     public void start(Stage stage) throws IOException, InterruptedException {
-
-
         String testWord = api.getWord();
         System.out.printf("Generated Word: %s\n", testWord);
         auth.setUsername("Test");
 
-
         System.out.printf("Username: %s\n", auth.getUsername());
         BorderPane pane = new BorderPane();
         Scene scene = new Scene(pane);
+
+        auth.auth(stage);
 
         scene.getRoot().requestFocus();
         scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
         stage.setScene(scene);
         stage.show();
 
-        setSize(stage, scene);
-
-        auth.auth(stage, scene);
-
+        constants.setSize(stage, scene);
 
         Label inputLabel = new Label();
         inputLabel.setAlignment(Pos.CENTER);
@@ -124,7 +119,6 @@ public class IT_main extends Application
         V1.setSpacing(10);
 
         pane.setCenter(V1);
-        pane.getStyleClass().add("test");
         backspace.setOnAction(actionEvent ->
         {
            if (!inputLabel.getText().trim().isEmpty())
@@ -242,26 +236,6 @@ public class IT_main extends Application
         }
     }
 
-    public void setSize(Stage st, Scene sc) //set window size and position
-    {
-        st.setWidth(constants.wW);
-        st.setHeight(constants.wH);
-
-        // Set the minimum and maximum size of the window
-        st.setMinWidth(constants.wW);
-        st.setMinHeight(constants.wH);
-        st.setMaxWidth(constants.wW);
-        st.setMaxHeight(constants.wH);
-
-        //logic trash fix it
-        Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
-        double x = bounds.getMinX() + (bounds.getWidth() - sc.getWidth()) * 0.3;
-        double y = bounds.getMinY() + (bounds.getHeight() - sc.getHeight()) * 0.7;
-        st.setX(x);
-        st.setY(y);
-
-
-    }
     public static void main(String[] args)
     {
         launch();

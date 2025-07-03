@@ -1,6 +1,11 @@
 package com.itproject.itproject;
 
 
+import javafx.geometry.Rectangle2D;
+import javafx.scene.Scene;
+import javafx.stage.Screen;
+import javafx.stage.Stage;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -15,4 +20,25 @@ public class IT_constants
             "dizzy", "shiny", "chalk", "quirk", "spine", "float", "blush", "pride", "twist", "dwell",
             "boast", "flock", "mimic", "beard", "reign", "pouch", "skull", "amber", "creek", "spore"}; // local word array (Wort Speicher)
     public static final int localWordArraySize = localWordArray.length;
+
+    public static final void setSize(Stage st, Scene sc) //set window size and position
+    {
+        st.setWidth(wW);
+        st.setHeight(wH);
+
+        // Set the minimum and maximum size of the window
+        st.setMinWidth(wW);
+        st.setMinHeight(wH);
+        st.setMaxWidth(wW);
+        st.setMaxHeight(wH);
+
+        //logic trash fix it
+        Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
+        double x = bounds.getMinX() + (bounds.getWidth() - sc.getWidth()) * 0.3;
+        double y = bounds.getMinY() + (bounds.getHeight() - sc.getHeight()) * 0.7;
+        st.setX(x);
+        st.setY(y);
+
+
+    }
 }
