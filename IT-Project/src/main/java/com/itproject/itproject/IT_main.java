@@ -49,7 +49,7 @@ public class IT_main extends Application
         Scene scene = new Scene(pane);
 
         scene.getRoot().requestFocus();
-        scene.getStylesheets().add("./style.css");
+        scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
         stage.setScene(scene);
         stage.show();
 
