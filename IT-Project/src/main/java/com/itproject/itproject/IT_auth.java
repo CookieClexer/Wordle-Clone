@@ -8,6 +8,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
@@ -42,24 +43,31 @@ public class IT_auth
 
     private int[] checkInput(String Username, String Password) { int[] array = {1, 2}; return array; }  // function to check if the login data is correct
 
-    public void  auth(Stage st, Scene sc) // function that takes the user login info
+    public void  auth(Stage stage) // function that takes the user login info
     {
-            Label usnLabel = new Label("Username:");
-            TextField usnInput = new TextField();
-            Label pwdLabel = new Label("Password");
-            TextField pwdInput = new TextField();
 
-            HBox usnPane = new HBox(usnLabel, usnInput);
-            HBox pwdPane = new HBox(pwdLabel, pwdInput);
-            VBox loginPanes = new VBox(usnPane, pwdPane);
+        BorderPane login_pane = new BorderPane();
+        Scene login_scene = new Scene(login_pane);
 
-            usnPane.setAlignment(Pos.CENTER);
-            usnPane.setPadding(new Insets(15));
-            usnPane.setSpacing(10);
+        login_scene.getRoot().requestFocus();
+        stage.setScene(login_scene);
+        stage.show();
+
+        constants.setSize(stage, login_scene);
+
+        Label login_label = new Label();
+        TextField username = new TextField();
+        PasswordField password = new PasswordField();
+
+        VBox V1 = new VBox(login_label, username, password);
+
+        V1.setAlignment(Pos.CENTER);
+        V1.setPadding(new Insets(15));
+        V1.setSpacing(10);
+        V1.setSpacing(10);
+
+        login_pane.setCenter(V1);
 
 
-            System.out.printf("1\n");
-            st.setScene(sc);
-            st.show();
     }
 }

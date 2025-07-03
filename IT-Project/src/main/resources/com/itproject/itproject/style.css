@@ -1,7 +1,11 @@
 .root{
-    -fx-background-color: lightgreen;
+    -fx-background-color: black;
 }
 
 .button{
-    -fx-background-color: green;
+    -fx-background-color: gray
+}
+
+.button:hover{
+    -fx-background-color: dimgray;
 }
