@@ -160,7 +160,7 @@ public class IT_main extends Application
                     {
                         if (wordInput.charAt(i) == testWord.charAt(i))
                         {
-                            guessedWord[i] = wordInput.charAt(i);
+                            System.out.printf("i = %d\n", i); // richtige buchstaben hier
                         }
                     }
                     System.out.printf("guessedWord: %s\n", guessedWord);
