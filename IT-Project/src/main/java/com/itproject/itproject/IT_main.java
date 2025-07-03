@@ -38,7 +38,6 @@ public class IT_main extends Application
     @Override
     public void start(Stage stage) throws IOException, InterruptedException {
         String testWord = api.getWord();
-        System.out.printf("Generated Word: %s\n", testWord);
         auth.setUsername("Test");
 
         System.out.printf("Username: %s\n", auth.getUsername());
