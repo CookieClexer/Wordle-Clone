@@ -17,7 +17,7 @@ public class IT_api
         String generatedWord = "0";
         HttpClient client = HttpClient.newHttpClient(); // creating new http client
         HttpRequest request = HttpRequest.newBuilder() // creating new request builder
-                .uri(URI.create("https://random-word-api.herokuapp.com/word?length=5"))
+                .uri(URI.create("https://random-word-api.vercel.app/api?words=1&length=5")) // old https://random-word-api.herokuapp.com/word?length=5
                 .GET()
                 .build();
 
