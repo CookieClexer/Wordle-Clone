@@ -1,8 +1,5 @@
 package com.itproject.itproject;
 
-import javafx.geometry.Rectangle2D;
-import javafx.application.Application;
-import javafx.event.EventHandler;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -10,17 +7,13 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.stage.Screen;
 import javafx.stage.Stage;
-import java.util.HashMap;
-import java.util.Map;
-import org.w3c.dom.css.Rect;
 
-import java.util.*;
+import java.io.IOException;
+
 
 public class IT_auth
 {
@@ -43,7 +36,7 @@ public class IT_auth
 
     private int[] checkInput(String Username, String Password) { int[] array = {1, 2}; return array; }  // function to check if the login data is correct
 
-    public void  auth(Stage stage) // function that takes the user login info
+    public void auth(Stage stage) // function that takes the user login info
     {
 
         BorderPane login_pane = new BorderPane();
@@ -53,21 +46,57 @@ public class IT_auth
         stage.setScene(login_scene);
         stage.show();
 
-        constants.setSize(stage, login_scene);
+        login_scene.getStylesheets().add(IT_main.MainScene.class.getResource("style.css").toExternalForm());
 
+        constants.setSize(stage, login_scene);
+        Label usr_label = new Label("Username: ");
+        Label psw_label = new Label("Password: ");
         Label login_label = new Label();
         TextField username = new TextField();
         PasswordField password = new PasswordField();
+        Button confirm = new Button("Confirm");
 
-        VBox V1 = new VBox(login_label, username, password);
+        HBox H1 = new HBox(login_label);
+        HBox H2 = new HBox(usr_label, username);
+        HBox H3 = new HBox(psw_label, password);
+        HBox H4 = new HBox(confirm);
+        VBox V1 = new VBox(H1, H2, H3, H4);
+
+
+        H1.setAlignment(Pos.CENTER);
+        H1.setPadding(new Insets(15));
+        H1.setSpacing(10);
+
+        H2.setAlignment(Pos.CENTER);
+        H2.setPadding(new Insets(15));
+        H2.setSpacing(10);
+
+        H3.setAlignment(Pos.CENTER);
+        H3.setPadding(new Insets(15));
+        H3.setSpacing(10);
+
+        H4.setAlignment(Pos.CENTER);
+        H4.setPadding(new Insets(15));
+        H4.setSpacing(10);
 
         V1.setAlignment(Pos.CENTER);
         V1.setPadding(new Insets(15));
         V1.setSpacing(10);
-        V1.setSpacing(10);
 
         login_pane.setCenter(V1);
 
+        confirm.setOnAction(e ->{
+            try
+            {
+                IT_main.MainScene.show(stage);
+            } catch (IOException ex)
+            {
+                throw new RuntimeException(ex);
+            } catch (InterruptedException ex)
+            {
+                throw new RuntimeException(ex);
+            }
+        });
 
     }
 }

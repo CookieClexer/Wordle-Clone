@@ -26,195 +26,203 @@ import java.io.IOException;
 
 public class IT_main extends Application
 {
-    IT_auth auth = new IT_auth();
-    IT_constants constants = new IT_constants();
-    IT_api api = new IT_api();
+    static IT_auth auth = new IT_auth();
+    static IT_constants constants = new IT_constants();
+    static IT_api api = new IT_api();
 
-    private int keyboardInput;
-    private String wordInput;
-    private char[] guessedWord = new char[5];
+    private static int keyboardInput;
+    private static String wordInput;
+    private static char[] guessedWord = new char[5];
 
 
     @Override
-    public void start(Stage stage) throws IOException, InterruptedException {
-        String testWord = api.getWord();
-        auth.setUsername("Test");
 
-        System.out.printf("Username: %s\n", auth.getUsername());
-        BorderPane pane = new BorderPane();
-        Scene scene = new Scene(pane);
+    public void start(Stage primaryStage) {
+        auth.auth(primaryStage);
+    }
 
-        auth.auth(stage);
-
-        scene.getRoot().requestFocus();
-        scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
-        stage.setScene(scene);
-        stage.show();
-
-        constants.setSize(stage, scene);
-
-        Label inputLabel = new Label();
-        inputLabel.setAlignment(Pos.CENTER);
-        inputLabel.setPadding(new Insets(40));
-
-        Button[] keys = new Button[26];
-        char[] keysChar = { 'Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O',
-                            'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K',
-                            'L', 'Y', 'X', 'C', 'V', 'B', 'N', 'M'};
-
-        Button backspace = new Button("⌫");
-        Button enter = new Button("↵");
-
-        enter.setFocusTraversable(false);
-        backspace.setFocusTraversable(false);
-
-        Map<String, Integer> keyMap = new HashMap<>();
-        for (int i = 0; i < 26; i++) {
-            keyMap.put(String.valueOf(keysChar[i]), i);
-        }
-
-        System.out.println(keyMap);
-
-        for (int i = 0; i < keysChar.length; i++) {
-            keys[i] = new Button(String.valueOf(keysChar[i]));
-            keys[i].setFocusTraversable(false);
-        }
-
-        int index = 0, row1Length = 9, row2Length = 8, row3Length = 9;
-
-
-        HBox row1 = new HBox();
-        for (int i = 0; i < row1Length; i++) {
-            row1.getChildren().add(keys[index]);
-            index++;
-        }
-        row1.getChildren().add(backspace);
-        row1.setAlignment(Pos.CENTER);
-        row1.setPadding(new Insets(15));
-        row1.setSpacing(10);
-
-        HBox row2 = new HBox();
-        for (int i = 0; i < row2Length; i++) {
-            row2.getChildren().add(keys[index]);
-            index++;
-        }
-        row2.getChildren().add(enter);
-        row2.setAlignment(Pos.CENTER);
-        row2.setPadding(new Insets(15));
-        row2.setSpacing(10);
-
-        HBox row3 = new HBox();
-        for (int i = 0; i < row3Length; i++) {
-            row3.getChildren().add(keys[index]);
-            index++;
-        }
-        row3.setAlignment(Pos.CENTER);
-        row3.setPadding(new Insets(15));
-        row3.setSpacing(10);
-
-        VBox V1 = new VBox(inputLabel, row1, row2, row3);
-        V1.setAlignment(Pos.CENTER);
-        V1.setPadding(new Insets(15));
-        V1.setSpacing(10);
-
-        pane.setCenter(V1);
-        backspace.setOnAction(actionEvent ->
+    public class MainScene {
+        public static void show(Stage stage) throws IOException, InterruptedException
         {
-           if (!inputLabel.getText().trim().isEmpty())
-           {
-               String input = inputLabel.getText();
-               inputLabel.setText((input.substring(0, input.length()-1)).strip());
-           }
-        });
+            String testWord = api.getWord();
+            System.out.printf("Generated Word: %s\n", testWord);
+            auth.setUsername("Test");
 
-        enter.setOnAction(actionEvent ->
-        {
-            System.out.println("Enter Triggered");
+            System.out.printf("Username: %s\n", auth.getUsername());
+            BorderPane pane = new BorderPane();
+            Scene scene = new Scene(pane);
 
-            boolean actualWord;
-            try
-            {
-                actualWord = api.checkWord(wordInput);
-            } catch (IOException e)
-            {
-                throw new RuntimeException(e);
-            } catch (InterruptedException e)
-            {
-                throw new RuntimeException(e);
+            auth.auth(stage);
+
+            scene.getRoot().requestFocus();
+            scene.getStylesheets().add(MainScene.class.getResource("style.css").toExternalForm());
+            stage.setScene(scene);
+            stage.show();
+
+            constants.setSize(stage, scene);
+
+            Label inputLabel = new Label();
+            inputLabel.setAlignment(Pos.CENTER);
+            inputLabel.setPadding(new Insets(40));
+
+            Button[] keys = new Button[26];
+            char[] keysChar = { 'Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O',
+                    'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K',
+                    'L', 'Y', 'X', 'C', 'V', 'B', 'N', 'M'};
+
+            Button backspace = new Button("⌫");
+            Button enter = new Button("↵");
+
+            enter.setFocusTraversable(false);
+            backspace.setFocusTraversable(false);
+
+            Map<String, Integer> keyMap = new HashMap<>();
+            for (int i = 0; i < 26; i++) {
+                keyMap.put(String.valueOf(keysChar[i]), i);
             }
 
-            if (!wordInput.equals(testWord)) // wenn nicht richtiges wort schau ob echtes wort
-            {
-                System.out.printf("WORD not GUESSED!\n");
-                if (actualWord)
-                {
-                    System.out.printf("Word found\n");
-                    for (int i = 0; i < wordInput.length(); i++)
-                    {
-                        if (wordInput.charAt(i) == testWord.charAt(i))
-                        {
-                            System.out.printf("i = %d\n", i); // richtige buchstaben hier
-                        }
-                    }
-                    System.out.printf("guessedWord: %s\n", guessedWord);
-                }
-                else
-                {
-                    System.out.printf("Word not found\n");
+            System.out.println(keyMap);
 
-                }
+            for (int i = 0; i < keysChar.length; i++) {
+                keys[i] = new Button(String.valueOf(keysChar[i]));
+                keys[i].setFocusTraversable(false);
             }
-            else
-                System.out.printf("WORD GUESSED!\n");
-        });
 
-        for (int i = 0; i < keys.length; i++)
-        {
-            int finalI = i;
+            int index = 0, row1Length = 9, row2Length = 8, row3Length = 9;
 
-            keys[i].setOnAction(e ->
+
+            HBox row1 = new HBox();
+            for (int i = 0; i < row1Length; i++) {
+                row1.getChildren().add(keys[index]);
+                index++;
+            }
+            row1.getChildren().add(backspace);
+            row1.setAlignment(Pos.CENTER);
+            row1.setPadding(new Insets(15));
+            row1.setSpacing(10);
+
+            HBox row2 = new HBox();
+            for (int i = 0; i < row2Length; i++) {
+                row2.getChildren().add(keys[index]);
+                index++;
+            }
+            row2.getChildren().add(enter);
+            row2.setAlignment(Pos.CENTER);
+            row2.setPadding(new Insets(15));
+            row2.setSpacing(10);
+
+            HBox row3 = new HBox();
+            for (int i = 0; i < row3Length; i++) {
+                row3.getChildren().add(keys[index]);
+                index++;
+            }
+            row3.setAlignment(Pos.CENTER);
+            row3.setPadding(new Insets(15));
+            row3.setSpacing(10);
+
+            VBox V1 = new VBox(inputLabel, row1, row2, row3);
+            V1.setAlignment(Pos.CENTER);
+            V1.setPadding(new Insets(15));
+            V1.setSpacing(10);
+
+            pane.setCenter(V1);
+            backspace.setOnAction(actionEvent ->
             {
-                if (inputLabel.getText().isEmpty())
+                if (!inputLabel.getText().trim().isEmpty())
                 {
-                    inputLabel.setText(String.valueOf(keysChar[finalI]));
-                } else if(inputLabel.getText().length() < 5)
-                {
-                    String inPrev = inputLabel.getText();
-                    inputLabel.setText(inPrev + String.valueOf(keysChar[finalI]));
+                    String input = inputLabel.getText();
+                    inputLabel.setText((input.substring(0, input.length()-1)).strip());
                 }
             });
 
-            scene.setOnKeyPressed(new EventHandler<KeyEvent>()
+            enter.setOnAction(actionEvent ->
             {
-                @Override
-                public void handle(KeyEvent keyEvent)
-                {
-                    keyboardInput = keyMap.get(keyEvent.getCode().toString());
-                    System.out.printf("Key pressed: %s (%d)\n", keyEvent.getCode(), keyboardInput);
+                System.out.println("Enter Triggered");
 
-                    if(keyEvent.getCode().toString() == "BACK_SPACE")
+                boolean actualWord;
+                try
+                {
+                    actualWord = api.checkWord(wordInput);
+                } catch (IOException e)
+                {
+                    throw new RuntimeException(e);
+                } catch (InterruptedException e)
+                {
+                    throw new RuntimeException(e);
+                }
+
+                if (!wordInput.equals(testWord)) // wenn nicht richtiges wort schau ob echtes wort
+                {
+                    System.out.printf("WORD not GUESSED!\n");
+                    if (actualWord)
                     {
-                        backspace.fire();
+                        System.out.printf("Word found\n");
+                        for (int i = 0; i < wordInput.length(); i++)
+                        {
+                            if (wordInput.charAt(i) == testWord.charAt(i))
+                            {
+                                System.out.printf("i = %d\n", i); // richtige buchstaben hier
+                            }
+                        }
+                        System.out.printf("guessedWord: %s\n", guessedWord);
                     }
-                    else if(keyEvent.getCode().toString() == "ENTER")
+                    else
                     {
-                        enter.fire();
+                        System.out.printf("Word not found\n");
+
                     }
-                    else if (inputLabel.getText().isEmpty())
+                }
+                else
+                    System.out.printf("WORD GUESSED!\n");
+            });
+
+            for (int i = 0; i < keys.length; i++)
+            {
+                int finalI = i;
+
+                keys[i].setOnAction(e ->
+                {
+                    if (inputLabel.getText().isEmpty())
                     {
-                        keyboardInput = keyMap.get(keyEvent.getCode().toString());
-                        inputLabel.setText(String.valueOf(keysChar[keyboardInput]));
+                        inputLabel.setText(String.valueOf(keysChar[finalI]));
                     } else if(inputLabel.getText().length() < 5)
                     {
-                        keyboardInput = keyMap.get(keyEvent.getCode().toString());
-
                         String inPrev = inputLabel.getText();
-                        inputLabel.setText(inPrev + String.valueOf(keysChar[keyboardInput]));
+                        inputLabel.setText(inPrev + String.valueOf(keysChar[finalI]));
+                    }
+                });
 
-                        if (inputLabel.getText().length() == 5)
+                scene.setOnKeyPressed(new EventHandler<KeyEvent>()
+                {
+                    @Override
+                    public void handle(KeyEvent keyEvent)
+                    {
+                        keyboardInput = keyMap.get(keyEvent.getCode().toString());
+                        System.out.printf("Key pressed: %s (%d)\n", keyEvent.getCode(), keyboardInput);
+
+                        if(keyEvent.getCode().toString() == "BACK_SPACE")
                         {
-                            wordInput = inputLabel.getText();
-                            System.out.printf("inLabel: %s\n", wordInput);
+                            backspace.fire();
+                        }
+                        else if(keyEvent.getCode().toString() == "ENTER")
+                        {
+                            enter.fire();
+                        }
+                        else if (inputLabel.getText().isEmpty())
+                        {
+                            keyboardInput = keyMap.get(keyEvent.getCode().toString());
+                            inputLabel.setText(String.valueOf(keysChar[keyboardInput]));
+                        } else if(inputLabel.getText().length() < 5)
+                        {
+                            keyboardInput = keyMap.get(keyEvent.getCode().toString());
+
+                            String inPrev = inputLabel.getText();
+                            inputLabel.setText(inPrev + String.valueOf(keysChar[keyboardInput]));
+
+                            if (inputLabel.getText().length() == 5)
+                            {
+                                wordInput = inputLabel.getText();
+                                System.out.printf("inLabel: %s\n", wordInput);
 
 
                             /*for (int k = 0; k < constants.words.length; k++)
@@ -228,10 +236,11 @@ public class IT_main extends Application
 
 
 
+                            }
                         }
                     }
-                }
-            });
+                });
+            }
         }
     }
 
