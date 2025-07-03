@@ -186,20 +186,36 @@ public class IT_main extends Application
                             wordInput = inputLabel.getText();
                             System.out.printf("inLabel: %s\n", wordInput);
 
-                            /*boolean actualWord = false;
-                            for (int k = 0; k < constants.words.length; k++)
+                            boolean actualWord;
+                            try
+                            {
+                                actualWord = api.checkWord(wordInput);
+                            } catch (IOException e)
+                            {
+                                throw new RuntimeException(e);
+                            } catch (InterruptedException e)
+                            {
+                                throw new RuntimeException(e);
+                            }
+                            /*for (int k = 0; k < constants.words.length; k++)
                             {
                                 if (actualWord)
                                     break;
                                 if (wordInput.equals(constants.words[k]))
                                     actualWord = true;
 
-                            }
+                            } */
 
-                            if (actualWord)
-                                System.out.printf("Word found\n");
+                            if (!wordInput.equals(testWord)) // wenn nicht richtiges wort schau ob echtes wort
+                            {
+                                System.out.printf("WORD not GUESSED!\n");
+                                if (actualWord)
+                                    System.out.printf("Word found\n");
+                                else
+                                    System.out.printf("Word not found\n");
+                            }
                             else
-                                System.out.printf("Word not found\n");words*/
+                                System.out.printf("WORD GUESSED!\n");
                         }
                     }
                 }
