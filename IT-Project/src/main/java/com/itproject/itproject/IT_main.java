@@ -197,8 +197,14 @@ public class IT_main extends Application
                     @Override
                     public void handle(KeyEvent keyEvent)
                     {
-                        keyboardInput = keyMap.get(keyEvent.getCode().toString());
-                        System.out.printf("Key pressed: %s (%d)\n", keyEvent.getCode(), keyboardInput);
+                        try
+                        {
+                            keyboardInput = keyMap.get(keyEvent.getCode().toString());
+                            System.out.printf("Key pressed: %s (%d)\n", keyEvent.getCode(), keyboardInput);
+                        } catch (Exception e) {
+                            System.out.println("non letter key pressed");
+                        }
+
 
                         if(keyEvent.getCode().toString() == "BACK_SPACE")
                         {
@@ -207,6 +213,7 @@ public class IT_main extends Application
                         else if(keyEvent.getCode().toString() == "ENTER")
                         {
                             enter.fire();
+                            System.out.println("TEST");
                         }
                         else if (inputLabel.getText().isEmpty())
                         {
