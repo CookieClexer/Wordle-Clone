@@ -1,6 +1,5 @@
 package com.itproject.itproject;
 
-import javafx.geometry.Rectangle2D;
 import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.geometry.Insets;
@@ -12,15 +11,9 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.stage.Screen;
 import javafx.stage.Stage;
 import java.util.HashMap;
 import java.util.Map;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.net.URI;
-import org.w3c.dom.css.Rect;
 
 import java.io.IOException;
 
@@ -29,6 +22,7 @@ public class IT_main extends Application
     static IT_auth auth = new IT_auth();
     static IT_constants constants = new IT_constants();
     static IT_api api = new IT_api();
+    static IT_database db = new IT_database();
 
     private static int keyboardInput;
     private static String wordInput;
@@ -38,6 +32,7 @@ public class IT_main extends Application
     @Override
 
     public void start(Stage primaryStage) {
+        db.opendb();
         auth.auth(primaryStage);
     }
 
