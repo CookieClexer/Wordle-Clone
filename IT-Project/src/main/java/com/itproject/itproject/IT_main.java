@@ -1,6 +1,5 @@
 package com.itproject.itproject;
 
-import javafx.geometry.Rectangle2D;
 import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.geometry.Insets;
@@ -12,17 +11,12 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.stage.Screen;
 import javafx.stage.Stage;
 import java.util.HashMap;
 import java.util.Map;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.net.URI;
-import org.w3c.dom.css.Rect;
 
 import java.io.IOException;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class IT_main extends Application
 {
@@ -69,6 +63,23 @@ public class IT_main extends Application
             char[] keysChar = { 'Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O',
                     'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K',
                     'L', 'Y', 'X', 'C', 'V', 'B', 'N', 'M'};
+
+            Label[] guess = new Label[30];
+            HBox[] guess_rows = new HBox[6];
+
+            for(int i = 0; i < 6; i++) {
+                guess_rows[i] = new HBox();
+                guess_rows[i].setSpacing(10);
+                guess_rows[i].setAlignment(Pos.CENTER);
+                guess_rows[i].setPadding(new Insets(15));
+                    for(int k = 0; k < 5; k++) {
+                        int index = i * 5 + k;
+                        guess[index] = new Label();
+                        guess[index].getStyleClass().add("guess_label");
+                        guess[index].setAlignment(Pos.CENTER);
+                        guess_rows[i].getChildren().add(guess[index]);
+                    }
+            }
 
             Button backspace = new Button("⌫");
             Button enter = new Button("↵");
@@ -120,7 +131,7 @@ public class IT_main extends Application
             row3.setPadding(new Insets(15));
             row3.setSpacing(10);
 
-            VBox V1 = new VBox(inputLabel, row1, row2, row3);
+            VBox V1 = new VBox(guess_rows[0], guess_rows[1], guess_rows[2], guess_rows[3], guess_rows[4], guess_rows[5], inputLabel, row1, row2, row3);
             V1.setAlignment(Pos.CENTER);
             V1.setPadding(new Insets(15));
             V1.setSpacing(10);
@@ -135,6 +146,7 @@ public class IT_main extends Application
                 }
             });
 
+            AtomicInteger guesses = new AtomicInteger();
             enter.setOnAction(actionEvent ->
             {
                 System.out.println("Enter Triggered");
@@ -159,21 +171,42 @@ public class IT_main extends Application
                         System.out.printf("Word found\n");
                         for (int i = 0; i < wordInput.length(); i++)
                         {
+                            int guess_index = 5 * guesses.get() + i;
+                            guess[guess_index].setText(String.valueOf(wordInput.charAt(i)));
+
                             if (wordInput.charAt(i) == testWord.charAt(i))
                             {
                                 System.out.printf("i = %d\n", i); // richtige buchstaben hier
+                                guess[guess_index].getStyleClass().add("correct_guess");
+                            }
+                            else if (testWord.contains("" + wordInput.charAt(i)))
+                            {
+                                guess[guess_index].getStyleClass().add("partial_correct_guess");
+                            }
+                            else
+                            {
+                                guess[guess_index].getStyleClass().add("wrong_guess");
                             }
                         }
+                        guesses.getAndIncrement();
                         System.out.printf("guessedWord: %s\n", guessedWord);
                     }
                     else
                     {
                         System.out.printf("Word not found\n");
-
                     }
                 }
                 else
+                {
                     System.out.printf("WORD GUESSED!\n");
+                    for (int i = 0; i < wordInput.length(); i++)
+                    {
+                        int guess_index = 5 * guesses.get() + i;
+                        guess[guess_index].setText(String.valueOf(wordInput.charAt(i)));
+                        guess[guess_index].getStyleClass().add("correct_guess");
+
+                    }
+                }
             });
 
             for (int i = 0; i < keys.length; i++)
@@ -213,7 +246,6 @@ public class IT_main extends Application
                         else if(keyEvent.getCode().toString() == "ENTER")
                         {
                             enter.fire();
-                            System.out.println("TEST");
                         }
                         else if (inputLabel.getText().isEmpty())
                         {
