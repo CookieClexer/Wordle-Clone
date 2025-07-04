@@ -95,12 +95,12 @@ public class IT_auth
         confirm.setOnAction(e ->{
             try
             {
-                username = usnField.toString();
-                password = pwdField.toString();
+                //username = usnField.toString();
+                //password = pwdField.toString();
 
-                dataVerify();
+                //dataVerify();
 
-                if (authStatus)
+                //if (authStatus)
                     IT_main.MainScene.show(stage);
             } catch (IOException ex)
             {

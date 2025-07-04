@@ -8,7 +8,8 @@ public class IT_database
     public void opendb()
     {
 
-        String url = "jdbc:sqlite:com/itproject/itproject/IT.db";
+        String url = "jdbc:sqlite:../IT-Project/IT-Project/src/main/resources/com/itproject/itproject/IT.db";
+        String sql = "SELECT * FROM users WHERE ID = 1";
 
 
         try
@@ -16,6 +17,14 @@ public class IT_database
             //Class.forName("org.sqlite.JDBC");
             conn = DriverManager.getConnection(url);
             System.out.println("Opened database successfully");
+
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery(sql);
+
+            while (rs.next())
+            {
+                System.out.printf("DB output: %s\n", rs.getString("password"));
+            }
         } catch (SQLException e)
         {
             System.out.println(e.getMessage());
