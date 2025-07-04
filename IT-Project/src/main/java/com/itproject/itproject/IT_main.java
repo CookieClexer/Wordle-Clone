@@ -23,6 +23,7 @@ public class IT_main extends Application
     static IT_auth auth = new IT_auth();
     static IT_constants constants = new IT_constants();
     static IT_api api = new IT_api();
+    static IT_database db = new IT_database();
 
     private static int keyboardInput;
     private static String wordInput;
@@ -32,6 +33,7 @@ public class IT_main extends Application
     @Override
 
     public void start(Stage primaryStage) {
+        db.opendb();
         auth.auth(primaryStage);
     }
 

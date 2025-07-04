@@ -19,6 +19,7 @@ public class IT_auth
 {
     private String username;
     private String password;
+    private boolean authStatus = false;
 
     IT_constants constants = new IT_constants();
 
@@ -36,6 +37,12 @@ public class IT_auth
 
     private int[] checkInput(String Username, String Password) { int[] array = {1, 2}; return array; }  // function to check if the login data is correct
 
+    private void dataVerify()
+    {
+
+    }
+
+
     public void auth(Stage stage) // function that takes the user login info
     {
 
@@ -52,13 +59,13 @@ public class IT_auth
         Label usr_label = new Label("Username: ");
         Label psw_label = new Label("Password: ");
         Label login_label = new Label();
-        TextField username = new TextField();
-        PasswordField password = new PasswordField();
+        TextField usnField = new TextField();
+        PasswordField pwdField = new PasswordField();
         Button confirm = new Button("Confirm");
 
         HBox H1 = new HBox(login_label);
-        HBox H2 = new HBox(usr_label, username);
-        HBox H3 = new HBox(psw_label, password);
+        HBox H2 = new HBox(usr_label, usnField);
+        HBox H3 = new HBox(psw_label, pwdField);
         HBox H4 = new HBox(confirm);
         VBox V1 = new VBox(H1, H2, H3, H4);
 
@@ -88,7 +95,13 @@ public class IT_auth
         confirm.setOnAction(e ->{
             try
             {
-                IT_main.MainScene.show(stage);
+                username = usnField.toString();
+                password = pwdField.toString();
+
+                dataVerify();
+
+                if (authStatus)
+                    IT_main.MainScene.show(stage);
             } catch (IOException ex)
             {
                 throw new RuntimeException(ex);
