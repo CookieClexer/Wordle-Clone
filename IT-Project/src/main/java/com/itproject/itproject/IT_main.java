@@ -40,11 +40,8 @@ public class IT_main extends Application
     public class MainScene {
         public static void show(Stage stage) throws IOException, InterruptedException
         {
-            String wordToGuess = api.getWord();
-            System.out.printf("Generated Word: %s\n", wordToGuess);
-            auth.setUsername("Test");
 
-            System.out.printf("Username: %s\n", auth.getUsername());
+
             BorderPane pane = new BorderPane();
             Scene scene = new Scene(pane);
 

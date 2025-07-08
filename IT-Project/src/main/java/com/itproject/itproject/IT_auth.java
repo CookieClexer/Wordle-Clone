@@ -18,12 +18,12 @@ import java.io.IOException;
 public class IT_auth
 {
     private String username;
+    private int uid;
     private boolean authStatus = false;
 
     IT_constants constants = new IT_constants();
     IT_database db = new IT_database();
 
-    public void setUsername(String usn) { username = usn; };
 
     public String getUsername()
     {
@@ -32,6 +32,14 @@ public class IT_auth
 
     public void setAuthStatus(boolean logged) { authStatus = logged; }
     public boolean getAuthStatus() { return authStatus; }
+
+    public int getUiD() { return uid; };
+    private void setUid()
+    {
+        uid = db.searchUid(username);
+    }
+
+
 
 
 
@@ -99,7 +107,10 @@ public class IT_auth
                 dataVerify(pwdInput);
 
                 if (authStatus)
+                {
+                    setUid();
                     IT_main.MainScene.show(stage);
+                }
             } catch (IOException ex)
             {
                 throw new RuntimeException(ex);
