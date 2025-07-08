@@ -16,6 +16,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import java.io.IOException;
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class IT_main extends Application
@@ -39,8 +40,8 @@ public class IT_main extends Application
     public class MainScene {
         public static void show(Stage stage) throws IOException, InterruptedException
         {
-            String testWord = api.getWord();
-            System.out.printf("Generated Word: %s\n", testWord);
+            String wordToGuess = api.getWord();
+            System.out.printf("Generated Word: %s\n", wordToGuess);
             auth.setUsername("Test");
 
             System.out.printf("Username: %s\n", auth.getUsername());
@@ -50,7 +51,7 @@ public class IT_main extends Application
             auth.auth(stage);
 
             scene.getRoot().requestFocus();
-            scene.getStylesheets().add(MainScene.class.getResource("style.css").toExternalForm());
+            scene.getStylesheets().add(Objects.requireNonNull(MainScene.class.getResource("style.css")).toExternalForm());
             stage.setScene(scene);
             stage.show();
 
@@ -151,60 +152,80 @@ public class IT_main extends Application
             enter.setOnAction(actionEvent ->
             {
                 System.out.println("Enter Triggered");
-
-                boolean actualWord;
-                try
+                if (inputLabel.getText().length() == 5)
                 {
-                    actualWord = api.checkWord(wordInput);
-                } catch (IOException e)
-                {
-                    throw new RuntimeException(e);
-                } catch (InterruptedException e)
-                {
-                    throw new RuntimeException(e);
-                }
-
-                if (!wordInput.equals(testWord)) // wenn nicht richtiges wort schau ob echtes wort
-                {
-                    System.out.printf("WORD not GUESSED!\n");
-                    if (actualWord)
+                    boolean actualWord;
+                    try
                     {
-                        System.out.printf("Word found\n");
+                        actualWord = api.checkWord(wordInput);
+                    } catch (IOException | InterruptedException e)
+                    {
+                        throw new RuntimeException(e);
+                    }
+
+                    if (!wordInput.equals(wordToGuess)) // wenn nicht richtiges wort schau ob echtes wort
+                    {
+                        System.out.printf("WORD not GUESSED!\n");
+                        inputLabel.setText("");
+                        if (actualWord)
+                        {
+                            boolean wrong = true;
+
+                            System.out.printf("Word found\n");
+                            for (int i = 0; i < wordInput.length(); i++)
+                            {
+                                int count1 = 0;
+                                int count2 = 0;
+                                int guess_index = 5 * guesses.get() + i;
+                                guess[guess_index].setText(String.valueOf(wordInput.charAt(i)));        // write all letters in induvidual labels
+
+                                for (int k = 0; k < 5; k++)
+                                {                                                                       // new for loop to check induvidual letters for each letter
+                                    if (wordInput.charAt(i) == wordToGuess.charAt(k))
+                                    {                                                                   // check if letter i of input is anywhere in word
+                                        count1++;
+                                    }
+                                    if (wordInput.charAt(i) == wordInput.charAt(k))
+                                    {
+                                        count2++;
+                                    }
+                                }
+                                System.out.printf("Found Letter '%c' %d times in \"%s\"; Found Letter '%c' %d times in \"%s\"\n", wordInput.charAt(i), count1, wordToGuess, wordInput.charAt(i), count2,wordInput);
+
+                                if(count1 > 0) {
+                                    guess[guess_index].getStyleClass().add("partial_correct_guess");
+                                }
+
+
+
+                                if (wordInput.charAt(i) == wordToGuess.charAt(i))                       //Check if letter is at correct possition
+                                {
+                                    System.out.printf("i = %d\n", i); // richtige buchstaben hier
+                                    guess[guess_index].getStyleClass().add("correct_guess");
+                                }
+                                else if(wrong = true)                                                   //check if letter is completly wrong
+                                {
+                                    guess[guess_index].getStyleClass().add("wrong_guess");
+                                }
+                            }
+                            guesses.getAndIncrement();
+                            System.out.printf("guessedWord: %s\n", wordInput);
+                        }
+                        else
+                        {
+                            System.out.printf("Word not found\n");
+                        }
+                    }
+                    else
+                    {
+                        System.out.printf("WORD GUESSED!\n");
                         for (int i = 0; i < wordInput.length(); i++)
                         {
                             int guess_index = 5 * guesses.get() + i;
                             guess[guess_index].setText(String.valueOf(wordInput.charAt(i)));
+                            guess[guess_index].getStyleClass().add("correct_guess");
 
-                            if (wordInput.charAt(i) == testWord.charAt(i))
-                            {
-                                System.out.printf("i = %d\n", i); // richtige buchstaben hier
-                                guess[guess_index].getStyleClass().add("correct_guess");
-                            }
-                            else if (testWord.contains("" + wordInput.charAt(i)))
-                            {
-                                guess[guess_index].getStyleClass().add("partial_correct_guess");
-                            }
-                            else
-                            {
-                                guess[guess_index].getStyleClass().add("wrong_guess");
-                            }
                         }
-                        guesses.getAndIncrement();
-                    }
-                    else
-                    {
-                        System.out.printf("Word not found\n");
-                    }
-                }
-                else
-                {
-                    System.out.printf("WORD GUESSED!\n");
-                    for (int i = 0; i < wordInput.length(); i++)
-                    {
-                        int guess_index = 5 * guesses.get() + i;
-                        guess[guess_index].setText(String.valueOf(wordInput.charAt(i)));
-                        guess[guess_index].getStyleClass().add("correct_guess");
-
                     }
                 }
             });
