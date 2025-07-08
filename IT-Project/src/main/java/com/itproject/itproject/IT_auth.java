@@ -18,10 +18,10 @@ import java.io.IOException;
 public class IT_auth
 {
     private String username;
-    private String password;
     private boolean authStatus = false;
 
     IT_constants constants = new IT_constants();
+    IT_database db = new IT_database();
 
     public void setUsername(String usn) { username = usn; };
 
@@ -30,16 +30,14 @@ public class IT_auth
         return username;
     }
 
-    private String getPassword()
+    public void setAuthStatus(boolean logged) { authStatus = logged; }
+    public boolean getAuthStatus() { return authStatus; }
+
+
+
+    private void dataVerify(String password)
     {
-        return password;
-    }
-
-    private int[] checkInput(String Username, String Password) { int[] array = {1, 2}; return array; }  // function to check if the login data is correct
-
-    private void dataVerify()
-    {
-
+        authStatus = db.checkData(username, password);
     }
 
 
@@ -95,12 +93,12 @@ public class IT_auth
         confirm.setOnAction(e ->{
             try
             {
-                //username = usnField.toString();
-                //password = pwdField.toString();
+                username = usnField.getText();
+                String pwdInput = pwdField.getText();
 
-                //dataVerify();
+                dataVerify(pwdInput);
 
-                //if (authStatus)
+                if (authStatus)
                     IT_main.MainScene.show(stage);
             } catch (IOException ex)
             {

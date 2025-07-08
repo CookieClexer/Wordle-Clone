@@ -14,7 +14,6 @@ public class IT_database
 
         try
         {
-            //Class.forName("org.sqlite.JDBC");
             conn = DriverManager.getConnection(url);
             System.out.println("Opened database successfully");
 
@@ -41,6 +40,55 @@ public class IT_database
         }
 
 
+    }
+
+    public boolean checkData(String usn, String pwd)
+    {
+        boolean check = false;
+        String url = "jdbc:sqlite:../IT-Project/IT-Project/src/main/resources/com/itproject/itproject/IT.db";
+        String sql = "SELECT * FROM users WHERE username = '"+ usn +"'";
+
+        try
+        {
+            conn = DriverManager.getConnection(url);
+            System.out.println("Opened database successfully");
+
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery(sql);
+
+                System.out.printf("DB output: %s\n", rs.getString("password"));
+                System.out.printf("Login: %s\n", usn);
+
+                if (pwd.equals(rs.getString("password")))
+                {
+                    check = true;
+                    System.out.printf("Login success: %s\n", pwd);
+                }
+                else
+                {
+                    System.out.printf("Wrond Data!\n");
+                    check = false;
+                }
+
+        } catch (SQLException e)
+        {
+            System.out.printf("Wrond Data!\n");
+            check = false;
+            System.out.println(e.getMessage());
+
+            //System.exit(0);
+        } finally
+        {
+            try {
+                if (conn != null) {
+                    conn.close();
+                }
+            } catch (SQLException ex) {
+                System.out.println(ex.getMessage());
+            }
+        }
+
+        return check;
     }
 
 }

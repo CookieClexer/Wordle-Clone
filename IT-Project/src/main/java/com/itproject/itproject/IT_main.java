@@ -27,7 +27,6 @@ public class IT_main extends Application
 
     private static int keyboardInput;
     private static String wordInput;
-    private static char[] guessedWord = new char[5];
 
 
     @Override
@@ -191,7 +190,6 @@ public class IT_main extends Application
                             }
                         }
                         guesses.getAndIncrement();
-                        System.out.printf("guessedWord: %s\n", guessedWord);
                     }
                     else
                     {
