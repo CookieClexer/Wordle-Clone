@@ -55,7 +55,7 @@ public class IT_database
 
             if (pwd.equals(rs.getString("password")))
             {
-                System.out.printf("Logged in successful as %s\n", rs.getString("username"));
+                System.out.printf("Logged in successfully as %s\n", rs.getString("username"));
                 check = true;
 
             }
