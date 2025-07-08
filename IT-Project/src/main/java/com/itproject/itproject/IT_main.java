@@ -42,8 +42,8 @@ public class IT_main extends Application
         {
             System.out.printf("[Account-Data] UID: %d | Username: %s\n\n", auth.getUiD(), auth.getUsername());
 
-            String testWord = api.getWord();
-            System.out.printf("Generated Word: %s\n", testWord);
+            String wordToGuess = api.getWord();
+            System.out.printf("Generated Word: %s\n", wordToGuess);
 
             BorderPane pane = new BorderPane();
             Scene scene = new Scene(pane);
