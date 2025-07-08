@@ -41,8 +41,8 @@ public class IT_main extends Application
         {
             String testWord = api.getWord();
             System.out.printf("Generated Word: %s\n", testWord);
-            auth.setUsername("Test");
 
+            System.out.printf("Uid: %d\n", auth.getUiD());
             System.out.printf("Username: %s\n", auth.getUsername());
             BorderPane pane = new BorderPane();
             Scene scene = new Scene(pane);
