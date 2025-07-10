@@ -65,6 +65,7 @@ public class IT_auth
         Label usr_label = new Label("Username: ");
         Label psw_label = new Label("Password: ");
         Label login_label = new Label();
+        Label failed_label = new Label();
         TextField usnField = new TextField();
         PasswordField pwdField = new PasswordField();
         Button confirm = new Button("Confirm");
@@ -73,7 +74,8 @@ public class IT_auth
         HBox H2 = new HBox(usr_label, usnField);
         HBox H3 = new HBox(psw_label, pwdField);
         HBox H4 = new HBox(confirm);
-        VBox V1 = new VBox(H1, H2, H3, H4);
+        HBox H5 = new HBox(failed_label);
+        VBox V1 = new VBox(H1, H2, H3, H4, H5);
 
 
         H1.setAlignment(Pos.CENTER);
@@ -92,6 +94,11 @@ public class IT_auth
         H4.setPadding(new Insets(15));
         H4.setSpacing(10);
 
+        H5.setAlignment(Pos.CENTER);
+        H5.setPadding(new Insets(15));
+        H5.setSpacing(10);
+
+
         V1.setAlignment(Pos.CENTER);
         V1.setPadding(new Insets(15));
         V1.setSpacing(10);
@@ -106,10 +113,17 @@ public class IT_auth
 
                 dataVerify(pwdInput);
 
+
                 if (authStatus)
                 {
+                    failed_label.setText("");
                     setUid();
                     IT_main.MainScene.show(stage);
+                }
+
+                else
+                {
+                    failed_label.setText("Invalid Login Data!");
                 }
             } catch (IOException ex)
             {
