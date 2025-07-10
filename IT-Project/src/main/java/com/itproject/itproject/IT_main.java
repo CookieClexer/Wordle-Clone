@@ -12,6 +12,8 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -167,49 +169,33 @@ public class IT_main extends Application
                     {
                         System.out.printf("WORD not GUESSED!\n");
                         inputLabel.setText("");
+                        boolean[] used = new boolean[5];
+
                         if (actualWord)
                         {
-                            boolean wrong = true;
-
-                            System.out.printf("Word found\n");
-                            for (int i = 0; i < wordInput.length(); i++)
+                            for(int i = 0; i < 5; i++)
                             {
-                                int count1 = 0;
-                                int count2 = 0;
                                 int guess_index = 5 * guesses.get() + i;
-                                guess[guess_index].setText(String.valueOf(wordInput.charAt(i)));        // write all letters in induvidual labels
-
-                                for (int k = 0; k < 5; k++)
-                                {                                                                       // new for loop to check induvidual letters for each letter
-                                    if (wordInput.charAt(i) == wordToGuess.charAt(k))
-                                    {                                                                   // check if letter i of input is anywhere in word
-                                        count1++;
-                                    }
-                                    if (wordInput.charAt(i) == wordInput.charAt(k))
-                                    {
-                                        count2++;
-                                    }
-                                }
-                                System.out.printf("Found Letter '%c' %d times in \"%s\"; Found Letter '%c' %d times in \"%s\"\n", wordInput.charAt(i), count1, wordToGuess, wordInput.charAt(i), count2,wordInput);
-
-                                if(count1 > 0) {
-                                    guess[guess_index].getStyleClass().add("partial_correct_guess");
-                                }
-
-
-
-                                if (wordInput.charAt(i) == wordToGuess.charAt(i))                       //Check if letter is at correct possition
+                                guess[guess_index].setText(String.valueOf(wordInput.charAt(i)));
+                                if(wordInput.charAt(i) == wordToGuess.charAt(i))
                                 {
-                                    System.out.printf("i = %d\n", i); // richtige buchstaben hier
                                     guess[guess_index].getStyleClass().add("correct_guess");
+                                    System.out.println(guess[guess_index].getStyleClass());
+                                    used[i] = true;
+                                    System.out.println(guess[guess_index].getStyleClass());
+                                    System.out.println(guess[guess_index].getStyleClass().contains("correct_guess"));
                                 }
-                                else if(wrong = true)                                                   //check if letter is completly wrong
+                                else if(!guess[guess_index].getStyleClass().contains("correct_guess"))
                                 {
-                                    guess[guess_index].getStyleClass().add("wrong_guess");
+                                    for(int k = 0; k < 5; k++) {
+                                        if(wordInput.charAt(i) == wordToGuess.charAt(k) && !used[k]) {
+                                            guess[guess_index].getStyleClass().add("partial_correct_guess");
+                                        }
+                                    }
                                 }
+                                guess[guess_index].getStyleClass().add("wrong_guess");
                             }
                             guesses.getAndIncrement();
-                            System.out.printf("guessedWord: %s\n", wordInput);
                         }
                         else
                         {
@@ -260,11 +246,11 @@ public class IT_main extends Application
                         }
 
 
-                        if(keyEvent.getCode().toString() == "BACK_SPACE")
+                        if(keyEvent.getCode().toString().equals("BACK_SPACE"))
                         {
                             backspace.fire();
                         }
-                        else if(keyEvent.getCode().toString() == "ENTER")
+                        else if(keyEvent.getCode().toString().equals("ENTER"))
                         {
                             enter.fire();
                         }
