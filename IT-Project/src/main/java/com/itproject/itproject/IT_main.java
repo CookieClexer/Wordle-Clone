@@ -205,6 +205,7 @@ public class IT_main extends Application
                     else
                     {
                         System.out.print("WORD GUESSED!\n");
+                        db.getStats(auth.getUiD(), 0);
                         for (int i = 0; i < wordInput.length(); i++)
                         {
                             int guess_index = 5 * guesses.get() + i;

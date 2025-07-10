@@ -94,4 +94,5 @@ public class IT_api
 
     public String getWord() throws IOException, InterruptedException // call method to generate a random Word (public)
     {   return generateWord();  }
+
 }

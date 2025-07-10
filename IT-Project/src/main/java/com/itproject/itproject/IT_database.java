@@ -22,6 +22,8 @@ public class IT_database
 
             System.out.printf("DB Connection: %s\n", rs.getString("username"));
 
+            // add info if db not connected
+
         } catch (SQLException e)
         {
             System.out.println(e.getMessage());
@@ -123,6 +125,75 @@ public class IT_database
         }
 
         return id;
+    }
+
+    public String getStats(int uID, int statType) //statType 0 = wins; statType 1 = averageguesses
+    {
+        String statValue = "";
+
+        String url = "jdbc:sqlite:../IT-Project/IT-Project/src/main/resources/com/itproject/itproject/IT.db";
+        String sql = "SELECT * FROM stats WHERE uid = "+ uID;
+
+
+        try
+        {
+            conn = DriverManager.getConnection(url);
+            System.out.println("Opened database successfully (stats test)");
+
+
+
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery(sql);
+
+            if (rs.getInt("sid") == 0)
+            {
+
+                ResultSet mkNew = stmt.executeQuery("INSERT INTO stats (uid, wins, aguesses)\n" +
+                                                    "VALUES ('"+ uID +"', '0', '0');");
+                rs = stmt.executeQuery(sql);
+            }
+
+
+
+
+            System.out.printf("StatID: %d | UID: %d | Wins: %s | Average guesses: %s\n", rs.getInt("sid"), uID, rs.getString("wins"), rs.getString("aguesses"));
+
+            switch (statType)
+            {
+                case 0: //grab wins;
+                    statValue = rs.getString("wins");
+                    System.out.printf("Returning Wins: %s\n", rs.getString("wins"));
+                    break;
+                case 1: // grab average guesses
+                    statValue = rs.getString("aguesses");
+                    System.out.printf("Returning average guesses: %s\n", rs.getString("wins"));
+                    break;
+                default:
+                    statValue = "0";
+                    System.out.printf("Returning 0 cuz no entry\n");
+                    break;
+            }
+
+
+
+            // add info if db not connected
+
+        } catch (SQLException e)
+        {
+            System.out.println(e.getMessage());
+        } finally
+        {
+            try {
+                if (conn != null) {
+                    conn.close();
+                    System.out.println("Closed database successfully (stats test)\n");
+                }
+            } catch (SQLException ex) {
+                System.out.println(ex.getMessage());
+            }
+        }
+
+        return statValue;
     }
 
 }
