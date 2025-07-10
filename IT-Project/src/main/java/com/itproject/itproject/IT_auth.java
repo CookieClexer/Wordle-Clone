@@ -68,15 +68,17 @@ public class IT_auth
         Label failed_label = new Label();
         TextField usnField = new TextField();
         PasswordField pwdField = new PasswordField();
-        Button confirm = new Button("Confirm");
+        Button confirm_button = new Button("Confirm");
+        Button register_button = new Button("+ New Account");
 
         HBox H1 = new HBox(login_label);
         HBox H2 = new HBox(usr_label, usnField);
         HBox H3 = new HBox(psw_label, pwdField);
-        HBox H4 = new HBox(confirm);
-        HBox H5 = new HBox(failed_label);
-        VBox V1 = new VBox(H1, H2, H3, H4, H5);
+        HBox H4 = new HBox(register_button);
+        HBox H5 = new HBox(confirm_button);
+        HBox H6 = new HBox(failed_label);
 
+        VBox V1 = new VBox(H1, H2, H3, H4, H5, H6);
 
         H1.setAlignment(Pos.CENTER);
         H1.setPadding(new Insets(15));
@@ -98,6 +100,9 @@ public class IT_auth
         H5.setPadding(new Insets(15));
         H5.setSpacing(10);
 
+        H6.setAlignment(Pos.CENTER);
+        H6.setPadding(new Insets(15));
+        H6.setSpacing(10);
 
         V1.setAlignment(Pos.CENTER);
         V1.setPadding(new Insets(15));
@@ -105,7 +110,11 @@ public class IT_auth
 
         login_pane.setCenter(V1);
 
-        confirm.setOnAction(e ->{
+        register_button.setOnAction(event ->{
+            System.out.println("Register Button Pressed");
+        });
+
+        confirm_button.setOnAction(e ->{
             try
             {
                 username = usnField.getText();

@@ -199,12 +199,12 @@ public class IT_main extends Application
                         }
                         else
                         {
-                            System.out.printf("Word not found\n");
+                            System.out.print("Word not found\n");
                         }
                     }
                     else
                     {
-                        System.out.printf("WORD GUESSED!\n");
+                        System.out.print("WORD GUESSED!\n");
                         for (int i = 0; i < wordInput.length(); i++)
                         {
                             int guess_index = 5 * guesses.get() + i;
