@@ -28,10 +28,6 @@
     -fx-font-weight: bold;
 }
 
-.correct_guess{
-    -fx-background-color: forestgreen;
-}
-
 .wrong_guess{
     -fx-background-color: dimgray;
 }
@@ -39,3 +35,10 @@
 .partial_correct_guess {
     -fx-background-color: coral;
 }
+
+.correct_guess{
+    -fx-background-color: forestgreen;
+}
+
+
+

@@ -76,13 +76,13 @@ public class IT_main extends Application
                 guess_rows[i].setSpacing(10);
                 guess_rows[i].setAlignment(Pos.CENTER);
                 guess_rows[i].setPadding(new Insets(15));
-                for(int k = 0; k < 5; k++) {
-                    int index = i * 5 + k;
-                    guess[index] = new Label();
-                    guess[index].getStyleClass().add("guess_label");
-                    guess[index].setAlignment(Pos.CENTER);
-                    guess_rows[i].getChildren().add(guess[index]);
-                }
+                    for(int k = 0; k < 5; k++) {
+                        int index = i * 5 + k;
+                        guess[index] = new Label();
+                        guess[index].getStyleClass().add("guess_label");
+                        guess[index].setAlignment(Pos.CENTER);
+                        guess_rows[i].getChildren().add(guess[index]);
+                    }
             }
 
             Button backspace = new Button("⌫");
@@ -205,7 +205,6 @@ public class IT_main extends Application
                     else
                     {
                         System.out.print("WORD GUESSED!\n");
-                        db.getStats(auth.getUiD(), 0);
                         for (int i = 0; i < wordInput.length(); i++)
                         {
                             int guess_index = 5 * guesses.get() + i;
