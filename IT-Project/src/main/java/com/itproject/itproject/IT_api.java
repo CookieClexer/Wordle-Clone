@@ -83,14 +83,7 @@ public class IT_api
             e.printStackTrace();
             System.out.printf("API request (check word) failed! Taking words from local array...\n"); // falls api nicht geht, local (debug)
 
-            for (int i = 0; i < constants.localWordArraySize; i++)
-            {
-                if (inputWord == constants.localWordArray[i])
-                {
-                    validWord = true;
-                    break;
-                }
-            }
+            validWord = true;
         }
 
         return validWord;
