@@ -166,7 +166,7 @@ public class IT_database
                     break;
                 case 1: // grab average guesses
                     statValue = rs.getString("aguesses");
-                    System.out.printf("Returning average guesses: %s\n", rs.getString("wins"));
+                    System.out.printf("Returning average guesses: %s\n", rs.getString("aguesses"));
                     break;
                 default:
                     statValue = "0";
