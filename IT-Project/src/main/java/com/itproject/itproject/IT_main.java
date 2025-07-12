@@ -13,7 +13,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -61,7 +60,7 @@ public class IT_main extends Application
 
             constants.setSize(stage, scene);
 
-            //Stat UI-Components
+            // === Stat UI-Components ===
 
             //Labels to show all the stats:
 
@@ -119,13 +118,13 @@ public class IT_main extends Application
             V_Statistics.setPadding(new Insets(15));
             V_Statistics.setSpacing(10);
 
-            //Game UI-Components
+            // === Game UI-Components ===
 
             //Input Label
 
             Label inputLabel = new Label();
             inputLabel.setAlignment(Pos.CENTER);
-            inputLabel.setPadding(new Insets(40));
+            inputLabel.setPadding(new Insets(10));
 
             //Labels to show all guesses in
 
@@ -135,14 +134,15 @@ public class IT_main extends Application
 
             for(int i = 0; i < 6; i++) {
                 guess_rows[i] = new HBox();
-                guess_rows[i].setSpacing(10);
+                guess_rows[i].setSpacing(8);
                 guess_rows[i].setAlignment(Pos.CENTER);
-                guess_rows[i].setPadding(new Insets(15));
                 for(int k = 0; k < 5; k++) {
                     int index = i * 5 + k;
                     guess_labels[index] = new Label();
                     guess_labels[index].getStyleClass().add("guess_label");
                     guess_labels[index].setAlignment(Pos.CENTER);
+                    guess_labels[index].setMinSize(62, 62);
+                    guess_labels[index].setMaxSize(62, 62);
                     guess_rows[i].getChildren().add(guess_labels[index]);
                 }
             }
@@ -150,18 +150,21 @@ public class IT_main extends Application
             //Keyboard
 
             Button[] keys = new Button[26];
-            char[] keysChar = { 'Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O',
-                    'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K',
-                    'L', 'Y', 'X', 'C', 'V', 'B', 'N', 'M'};
-
-            boolean[] keysUsed = new boolean[26];
-            Arrays.fill(keysUsed, false);
+            char[] keysChar = {     'Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O', 'P',
+                                    'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L',
+                                    'Y', 'X', 'C', 'V', 'B', 'N', 'M'};
 
             Button backspace = new Button("⌫");
-            Button enter = new Button("↵");
+            Button enter = new Button("ENTER");
 
             enter.setFocusTraversable(false);
             backspace.setFocusTraversable(false);
+
+            enter.setMinSize(68, 58);
+            enter.setMaxSize(68, 58);
+
+            backspace.setMinSize(68, 58);
+            backspace.setMaxSize(68, 58);
 
             Map<String, Integer> keyMap = new HashMap<>();
             for (int i = 0; i < 26; i++) {
@@ -171,38 +174,37 @@ public class IT_main extends Application
             for (int i = 0; i < keysChar.length; i++) {
                 keys[i] = new Button(String.valueOf(keysChar[i]));
                 keys[i].setFocusTraversable(false);
+                keys[i].setMinSize(44, 58);
+                keys[i].setMaxSize(44, 58);
             }
 
-            int index = 0, row1Length = 9, row2Length = 8, row3Length = 9;
+            int index = 0, row1Length = 10, row2Length = 9, row3Length = 7;
 
             HBox row1 = new HBox();
             for (int i = 0; i < row1Length; i++) {
                 row1.getChildren().add(keys[index]);
                 index++;
             }
-            row1.getChildren().add(backspace);
             row1.setAlignment(Pos.CENTER);
-            row1.setPadding(new Insets(15));
-            row1.setSpacing(10);
+            row1.setSpacing(6);
 
             HBox row2 = new HBox();
             for (int i = 0; i < row2Length; i++) {
                 row2.getChildren().add(keys[index]);
                 index++;
             }
-            row2.getChildren().add(enter);
             row2.setAlignment(Pos.CENTER);
-            row2.setPadding(new Insets(15));
-            row2.setSpacing(10);
+            row2.setSpacing(6);
 
             HBox row3 = new HBox();
+            row3.getChildren().add(enter);
             for (int i = 0; i < row3Length; i++) {
                 row3.getChildren().add(keys[index]);
                 index++;
             }
             row3.setAlignment(Pos.CENTER);
-            row3.setPadding(new Insets(15));
-            row3.setSpacing(10);
+            row3.setSpacing(6);
+            row3.getChildren().add(backspace);
 
             //Stat Button
 
@@ -230,8 +232,7 @@ public class IT_main extends Application
 
             VBox V_Game = new VBox(StatButton, info, guess_rows[0], guess_rows[1], guess_rows[2], guess_rows[3], guess_rows[4], guess_rows[5], inputLabel, row1, row2, row3);
             V_Game.setAlignment(Pos.CENTER);
-            V_Game.setPadding(new Insets(15));
-            V_Game.setSpacing(10);
+            V_Game.setSpacing(8);
 
             pane.setCenter(V_Game);
 
@@ -359,6 +360,12 @@ public class IT_main extends Application
                         guess_labels[i].getStyleClass().add("guess_label");
                         guess_labels[i].getStyleClass().add("label");
                         guess_labels[i].setText("");
+                    }
+
+                    //Clear coloring of keyboard
+                    for (int i = 0; i < keys.length; i++) {
+                        keys[i].getStyleClass().clear();
+                        keys[i].getStyleClass().add("button");
                     }
 
                     //Generate new Word
