@@ -46,6 +46,13 @@ public class IT_main extends Application
         {
             System.out.printf("[Account-Data] UID: %d | Username: %s\n\n", auth.getUiD(), auth.getUsername());
 
+            //uncomment to reset all stats of next user to log in
+//            for (int i = 0; i < 3; i++)
+//            {
+//                db.setStats(auth.getUiD(), i, 0);
+//
+//            }
+
             AtomicReference<String> wordToGuess = new AtomicReference<>(api.getWord());
             System.out.printf("Generated Word: %s\n", wordToGuess.get());
 
@@ -306,25 +313,41 @@ public class IT_main extends Application
                                 }
                             }
                             if (actualWord && !alreadyGuessed) {
-                                //At this point it counts as a guess
+                                // === At this point it counts as a guess ===
+
                                 listOfGuesses[total_guesses.get()] = wordInput;
+                                // reset info lines & number of chars in row
                                 infoLine1.setText("");
                                 inputLabel.setText("");
                                 numChar.set(0);
-                                for (int i = 0; i < 5; i++) {
+                                // increase number of game stat once the first guess was taken
+                                if(total_guesses.get() == 0)
+                                {
+                                    int gamesPlayed = Integer.parseInt(db.getStats(auth.getUiD(), 0));
+                                    gamesPlayed++;
+                                    db.setStats(auth.getUiD(), 0, gamesPlayed);
+                                }
+
+                                for (int i = 0; i < 5; i++)
+                                {
                                     //Place all letter in individual labels
                                     int guess_index = 5 * total_guesses.get() + i;
                                     guess_labels[guess_index].setText(String.valueOf(wordInput.charAt(i)));
 
                                     //Check for letter at correct location of word
-                                    if (wordInput.charAt(i) == wordToGuess.get().charAt(i)) {
+                                    if (wordInput.charAt(i) == wordToGuess.get().charAt(i))
+                                    {
                                         guess_labels[guess_index].getStyleClass().add("correct_guess");
                                         keys[keyMap.get(String.valueOf(wordInput.charAt(i)))].getStyleClass().add("correct_guess");
                                         used[i] = true;
 
-                                    } else if (!guess_labels[guess_index].getStyleClass().contains("correct_guess")) {
-                                        for (int k = 0; k < 5; k++) {
-                                            if (wordInput.charAt(i) == wordToGuess.get().charAt(k) && !used[k]) {
+                                    }
+                                    else if (!guess_labels[guess_index].getStyleClass().contains("correct_guess"))
+                                    {
+                                        for (int k = 0; k < 5; k++)
+                                        {
+                                            if (wordInput.charAt(i) == wordToGuess.get().charAt(k) && !used[k])
+                                            {
                                                 guess_labels[guess_index].getStyleClass().add("partial_correct_guess");
                                                 keys[keyMap.get(String.valueOf(wordInput.charAt(i)))].getStyleClass().add("partial_correct_guess");
 
@@ -337,48 +360,78 @@ public class IT_main extends Application
 
                                 }
                                 total_guesses.getAndIncrement();
-                            } else if (alreadyGuessed) {
+                            }
+                            else if (alreadyGuessed)
+                            {
                                 System.out.print("Word already Guessed\n");
                                 infoLine1.setText("Word already Guessed");
-                            } else {
+                            }
+                            else
+                            {
                                 System.out.print("Word not found\n");
                                 infoLine1.setText("Word not found");
                             }
-                        } else {
-                            for (int i = 0; i < wordInput.length(); i++) {
+                        }
+                        else
+                        {
+                            for (int i = 0; i < wordInput.length(); i++)
+                            {
                                 int guess_index = 5 * total_guesses.get() + i;
                                 guess_labels[guess_index].setText(String.valueOf(wordInput.charAt(i)));
                                 guess_labels[guess_index].getStyleClass().add("correct_guess");
                                 keys[keyMap.get(String.valueOf(wordInput.charAt(i)))].getStyleClass().add("correct_guess");
-
-
                             }
                             System.out.print("WORD GUESSED!\n");
+
+                            if(total_guesses.get() == 0)
+                            {
+                                int gamesPlayed = Integer.parseInt(db.getStats(auth.getUiD(), 0));
+                                gamesPlayed++;
+                                db.setStats(auth.getUiD(), 0, gamesPlayed);
+                            }
 
                             total_guesses.getAndIncrement();
                             won = true;
 
-                            //Update wins statistic by adding 1
+
+
+                            //update average guesses statistic:
+                            double averageGuesses = Double.parseDouble(db.getStats(auth.getUiD(), 2));
                             int wins = Integer.parseInt(db.getStats(auth.getUiD(), 1));
-                            wins += 1;
+
+                            int averageGuessesInt = (int) (averageGuesses * wins + total_guesses.get()) / (wins + 1);
+
+                            db.setStats(auth.getUiD(), 2, averageGuessesInt);
+
+                            //Update wins statistic by adding 1
+                            wins ++;
+
                             db.setStats(auth.getUiD(), 1, wins);
+
+
+
 
                         }
                     }
-                    if (total_guesses.get() == 6 || won) {
+                    if (total_guesses.get() == 6 || won)
+                    {
 
                         //Set Labels depending on win condition
-                        if (!won) {
+                        if (!won)
+                        {
                             infoLine1.setText("You have Lost!");
                             infoLine2.setText("Press Enter to play again!");
-                        } else {
+                        }
+                        else
+                        {
                             infoLine1.setText("You have Won!");
                             infoLine2.setText("Press Enter to play again!");
                             System.out.println(total_guesses.get());
                         }
                         roundFinished.set(true);
                     }
-                } else
+                }
+                else
                 {
                     for (int i = 0; i < guess_labels.length; i++)
                     {
@@ -390,15 +443,18 @@ public class IT_main extends Application
                     }
 
                     //Clear coloring of keyboard
-                    for (int i = 0; i < keys.length; i++) {
+                    for (int i = 0; i < keys.length; i++)
+                    {
                         keys[i].getStyleClass().clear();
                         keys[i].getStyleClass().add("button");
                     }
 
                     //Generate new Word
-                    try {
+                    try
+                    {
                         wordToGuess.set(api.getWord());
-                    } catch (IOException | InterruptedException e) {
+                    } catch (IOException | InterruptedException e)
+                    {
                         throw new RuntimeException(e);
                     }
                     System.out.printf("Generated Word: %s\n", wordToGuess.get());
@@ -432,7 +488,8 @@ public class IT_main extends Application
                     if (inputLabel.getText().isEmpty())
                     {
                         inputLabel.setText(String.valueOf(keysChar[finalI]));
-                    } else if(inputLabel.getText().length() < 5)
+                    }
+                    else if(inputLabel.getText().length() < 5)
                     {
                         String inPrev = inputLabel.getText();
                         inputLabel.setText(inPrev + String.valueOf(keysChar[finalI]));
