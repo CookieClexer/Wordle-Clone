@@ -1,5 +1,9 @@
 package com.itproject.itproject;
 
+import javafx.animation.ParallelTransition;
+import javafx.animation.PauseTransition;
+import javafx.animation.ScaleTransition;
+import javafx.animation.SequentialTransition;
 import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.geometry.Insets;
@@ -11,7 +15,9 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.transform.Scale;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -131,7 +137,7 @@ public class IT_main extends Application
             //Input Label
 
             Label inputLabel = new Label();
-
+            inputLabel.setVisible(false);
             inputLabel.setAlignment(Pos.CENTER);
             inputLabel.setPadding(new Insets(10));
 
@@ -245,7 +251,7 @@ public class IT_main extends Application
 
             pane.setCenter(V_Game);
 
-            //End of UI-Declaration
+            // === End of UI-Declaration ===
 
             back.setOnAction(event -> {
                 pane.getChildren().clear();
@@ -265,9 +271,10 @@ public class IT_main extends Application
             AtomicBoolean roundFinished = new AtomicBoolean(false);
             AtomicInteger numChar = new AtomicInteger(0);
 
+
             backspace.setOnAction(actionEvent ->
             {
-                if (!inputLabel.getText().trim().isEmpty())
+                if (!inputLabel.getText().trim().isEmpty() && pane.getChildren().contains(V_Game))
                 {
                     int guess_index = 5 * total_guesses.get() + numChar.decrementAndGet();
                     if(guess_index >= total_guesses.get() * 5)
@@ -288,7 +295,7 @@ public class IT_main extends Application
 
             enter.setOnAction(actionEvent ->
             {
-                if (!roundFinished.get()) {
+                if (!roundFinished.get() && pane.getChildren().contains(V_Game)) {
                     boolean actualWord;
                     boolean won = false;
                     wordInput = inputLabel.getText();
@@ -330,17 +337,39 @@ public class IT_main extends Application
 
                                 for (int i = 0; i < 5; i++)
                                 {
-                                    //Place all letter in individual labels
-                                    int guess_index = 5 * total_guesses.get() + i;
-                                    guess_labels[guess_index].setText(String.valueOf(wordInput.charAt(i)));
+                                    // Save final copies for lambda use
+                                    final int finali = i;
+                                    final int guess_index = 5 * total_guesses.get() + i;
 
-                                    //Check for letter at correct location of word
-                                    if (wordInput.charAt(i) == wordToGuess.get().charAt(i))
+                                    // Place all letter in individual labels
+                                    guess_labels[guess_index].setText(String.valueOf(wordInput.charAt(finali)));
+
+                                    // Check for letter at correct location of word
+                                    if (wordInput.charAt(finali) == wordToGuess.get().charAt(finali))
                                     {
-                                        guess_labels[guess_index].getStyleClass().add("correct_guess");
-                                        keys[keyMap.get(String.valueOf(wordInput.charAt(i)))].getStyleClass().add("correct_guess");
-                                        used[i] = true;
+                                        // Create invisible-out animation
+                                        ScaleTransition flipOut = new ScaleTransition(Duration.seconds(0.2), guess_labels[guess_index]);
+                                        flipOut.setFromX(1);
+                                        flipOut.setToX(0);
 
+                                        // Create visible-in animation
+                                        ScaleTransition flipIn = new ScaleTransition(Duration.seconds(0.2), guess_labels[guess_index]);
+                                        flipIn.setFromX(0);
+                                        flipIn.setToX(1);
+
+                                        // Delay based on position
+                                        PauseTransition delay = new PauseTransition(Duration.seconds(0.2 * finali)); // e.g., 0s, 0.2s, 0.4s, ...
+
+                                        delay.setOnFinished(e -> {
+                                            flipOut.setOnFinished(e2 -> {
+                                                guess_labels[guess_index].getStyleClass().add("correct_guess");
+                                                keys[keyMap.get(String.valueOf(wordInput.charAt(finali)))].getStyleClass().add("correct_guess");
+                                                flipIn.play();
+                                            });
+                                            flipOut.play();
+                                        });
+
+                                        delay.play();
                                     }
                                     else if (!guess_labels[guess_index].getStyleClass().contains("correct_guess"))
                                     {
@@ -348,14 +377,57 @@ public class IT_main extends Application
                                         {
                                             if (wordInput.charAt(i) == wordToGuess.get().charAt(k) && !used[k])
                                             {
-                                                guess_labels[guess_index].getStyleClass().add("partial_correct_guess");
-                                                keys[keyMap.get(String.valueOf(wordInput.charAt(i)))].getStyleClass().add("partial_correct_guess");
+                                                // Create invisible-out animation
+                                                ScaleTransition flipOut = new ScaleTransition(Duration.seconds(0.2), guess_labels[guess_index]);
+                                                flipOut.setFromX(1);
+                                                flipOut.setToX(0);
+
+                                                // Create visible-in animation
+                                                ScaleTransition flipIn = new ScaleTransition(Duration.seconds(0.2), guess_labels[guess_index]);
+                                                flipIn.setFromX(0);
+                                                flipIn.setToX(1);
+
+                                                // Delay based on position
+                                                PauseTransition delay = new PauseTransition(Duration.seconds(0.2 * finali)); // e.g., 0s, 0.2s, 0.4s, ...
+
+                                                delay.setOnFinished(e -> {
+                                                    flipOut.setOnFinished(e2 -> {
+                                                        guess_labels[guess_index].getStyleClass().add("partial_correct_guess");
+                                                        keys[keyMap.get(String.valueOf(wordInput.charAt(finali)))].getStyleClass().add("partial_correct_guess");
+                                                        flipIn.play();
+                                                    });
+                                                    flipOut.play();
+                                                });
+
+                                                delay.play();
 
                                             }
                                         }
                                     }
-                                    guess_labels[guess_index].getStyleClass().add("wrong_guess");
-                                    keys[keyMap.get(String.valueOf(wordInput.charAt(i)))].getStyleClass().add("wrong_guess");
+
+                                    // Create invisible-out animation
+                                    ScaleTransition flipOut = new ScaleTransition(Duration.seconds(0.2), guess_labels[guess_index]);
+                                    flipOut.setFromX(1);
+                                    flipOut.setToX(0);
+
+                                    // Create visible-in animation
+                                    ScaleTransition flipIn = new ScaleTransition(Duration.seconds(0.2), guess_labels[guess_index]);
+                                    flipIn.setFromX(0);
+                                    flipIn.setToX(1);
+
+                                    // Delay based on position
+                                    PauseTransition delay = new PauseTransition(Duration.seconds(0.2 * finali)); // e.g., 0s, 0.2s, 0.4s, ...
+
+                                    delay.setOnFinished(e -> {
+                                        flipOut.setOnFinished(e2 -> {
+                                            guess_labels[guess_index].getStyleClass().add("wrong_guess");
+                                            keys[keyMap.get(String.valueOf(wordInput.charAt(finali)))].getStyleClass().add("wrong_guess");
+                                            flipIn.play();
+                                        });
+                                        flipOut.play();
+                                    });
+
+                                    delay.play();
 
 
                                 }
@@ -377,9 +449,31 @@ public class IT_main extends Application
                             for (int i = 0; i < wordInput.length(); i++)
                             {
                                 int guess_index = 5 * total_guesses.get() + i;
+                                final int finali = i;
                                 guess_labels[guess_index].setText(String.valueOf(wordInput.charAt(i)));
-                                guess_labels[guess_index].getStyleClass().add("correct_guess");
-                                keys[keyMap.get(String.valueOf(wordInput.charAt(i)))].getStyleClass().add("correct_guess");
+                                // Create invisible-out animation
+                                ScaleTransition flipOut = new ScaleTransition(Duration.seconds(0.2), guess_labels[guess_index]);
+                                flipOut.setFromX(1);
+                                flipOut.setToX(0);
+
+                                // Create visible-in animation
+                                ScaleTransition flipIn = new ScaleTransition(Duration.seconds(0.2), guess_labels[guess_index]);
+                                flipIn.setFromX(0);
+                                flipIn.setToX(1);
+
+                                // Delay based on position
+                                PauseTransition delay = new PauseTransition(Duration.seconds(0.2 * finali)); // e.g., 0s, 0.2s, 0.4s, ...
+
+                                delay.setOnFinished(e -> {
+                                    flipOut.setOnFinished(e2 -> {
+                                        guess_labels[guess_index].getStyleClass().add("correct_guess");
+                                        keys[keyMap.get(String.valueOf(wordInput.charAt(finali)))].getStyleClass().add("correct_guess");
+                                        flipIn.play();
+                                    });
+                                    flipOut.play();
+                                });
+
+                                delay.play();
                             }
                             System.out.print("WORD GUESSED!\n");
 
@@ -471,6 +565,7 @@ public class IT_main extends Application
             });
 
 
+
             for (int i = 0; i < keys.length; i++)
             {
                 int finalI = i;
@@ -483,6 +578,14 @@ public class IT_main extends Application
                     {
                         guess_labels[guess_index].setText(String.valueOf(keysChar[finalI]));
                         numChar.getAndIncrement();
+
+                        ScaleTransition inputAnimationOut = new ScaleTransition(Duration.millis(30), guess_labels[guess_index]);
+                        inputAnimationOut.setToX(1.1);
+                        inputAnimationOut.setToY(1.1);
+                        inputAnimationOut.setCycleCount(2);
+                        inputAnimationOut.setAutoReverse(true);
+
+                        inputAnimationOut.play();
                     }
 
                     if (inputLabel.getText().isEmpty())
@@ -503,44 +606,59 @@ public class IT_main extends Application
                 @Override
                 public void handle(KeyEvent keyEvent)
                 {
-                    //check whether pressed key is on keyboard
-                    try
+                    if(pane.getChildren().contains(V_Game))
                     {
-                        keyboardInput = keyMap.get(keyEvent.getCode().toString());
-                        System.out.printf("Key pressed: %s (%d)\n", keyEvent.getCode(), keyboardInput);
+                        //check whether pressed key is on keyboard
+                        try
+                        {
+                            keyboardInput = keyMap.get(keyEvent.getCode().toString());
+                            System.out.printf("Key pressed: %s (%d)\n", keyEvent.getCode(), keyboardInput);
 
-                        int guess_index = 5 * total_guesses.get() + numChar.get();
-                        if (guess_index <= 5 * total_guesses.get() + 4)
-                        {
-                            guess_labels[guess_index].setText(String.valueOf(keysChar[keyboardInput]));
-                            numChar.getAndIncrement();
-                        }
+                            int guess_index = 5 * total_guesses.get() + numChar.get();
+                            if (guess_index <= 5 * total_guesses.get() + 4)
+                            {
 
-                        if (inputLabel.getText().isEmpty())
-                        {
-                            inputLabel.setText(String.valueOf(keysChar[keyboardInput]));
-                        } else if(inputLabel.getText().length() < 5)
-                        {
-                            String inPrev = inputLabel.getText();
-                            inputLabel.setText(inPrev + String.valueOf(keysChar[keyboardInput]));
-                        }
+                                numChar.getAndIncrement();
+                                guess_labels[guess_index].setText(String.valueOf(keysChar[keyboardInput]));
 
-                    } catch (Exception e) {
-                        //fire non-mapped keys when pressed
-                        if(keyEvent.getCode().toString().equals("BACK_SPACE"))
-                        {
-                            backspace.fire();
-                        }
+                                ScaleTransition inputAnimationOut = new ScaleTransition(Duration.millis(30), guess_labels[guess_index]);
+                                inputAnimationOut.setToX(1.1);
+                                inputAnimationOut.setToY(1.1);
+                                inputAnimationOut.setCycleCount(2);
+                                inputAnimationOut.setAutoReverse(true);
 
-                        else if(keyEvent.getCode().toString().equals("ENTER"))
-                        {
-                            enter.fire();
-                        } else {
-                            System.out.println("non keyboard-key pressed");
+                                inputAnimationOut.play();
+                            }
+
+                            if (inputLabel.getText().isEmpty())
+                            {
+                                inputLabel.setText(String.valueOf(keysChar[keyboardInput]));
+                            } else if(inputLabel.getText().length() < 5)
+                            {
+                                String inPrev = inputLabel.getText();
+                                inputLabel.setText(inPrev + String.valueOf(keysChar[keyboardInput]));
+                            }
+
+                        } catch (Exception e) {
+                            //fire non-mapped keys when pressed
+                            if(keyEvent.getCode().toString().equals("BACK_SPACE"))
+                            {
+                                backspace.fire();
+                            }
+
+                            else if(keyEvent.getCode().toString().equals("ENTER"))
+                            {
+                                enter.fire();
+                            } else {
+                                System.out.println("non keyboard-key pressed");
+                            }
                         }
                     }
+
                 }
             });
+
+
         }
     }
 
