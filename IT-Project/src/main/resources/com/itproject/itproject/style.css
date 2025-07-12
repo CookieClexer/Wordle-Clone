@@ -1,19 +1,19 @@
 .label{
     -fx-text-fill: #F8F8F8;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
 }
 
 .root{
     -fx-background-color: #121213;
+    -fx-font-family: "JetBrains Mono ExtraBold";
 }
 
 .button{
     -fx-background-color: #818384;
     -fx-text-fill: F8F8F8;
     -fx-font-weight: bold;
-}
-
-.button:hover{
-    -fx-background-color: #707172;
+    -fx-font-size: 14px;
 }
 
 .guess_label{
@@ -21,13 +21,7 @@
     -fx-border-radius: 3 3 3 3;
     -fx-background-radius: 3 3 3 3;
     -fx-border-width: 1;
-
-    -fx-min-width: 25;
-    -fx-max-width: 25;
-    -fx-min-height: 25;
-    -fx-max-height: 25;
-
-    -fx-font-weight: bold;
+    -fx-font-size: 23px;
 }
 
 .wrong_guess{
