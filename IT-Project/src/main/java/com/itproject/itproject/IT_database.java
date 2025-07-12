@@ -280,17 +280,17 @@ public class IT_database
             {
                 case 0: //grab games;
                     stmt.executeQuery("UPDATE stats "+
-                                                        "SET games = games + "+ value + " WHERE uid = " + uID);
+                                                        "SET games = "+ value + " WHERE uid = " + uID);
                     System.out.printf("New Games: %s\n", rs.getString("games"));
                     break;
                 case 1: //grab wins;
                     stmt.executeQuery("UPDATE stats "+
-                            "SET wins = wins + "+ value + " WHERE uid = " + uID);
+                            "SET wins = "+ value + " WHERE uid = " + uID);
                     System.out.printf("New Wins: %s\n", rs.getString("wins"));
                     break;
                 case 2: // grab average guesses
                     stmt.executeQuery("UPDATE stats "+
-                            "SET aguesses = aguesses + "+ value + " WHERE uid = " + uID);
+                            "SET aguesses = "+ value + " WHERE uid = " + uID);
                     System.out.printf("New average guesses: %s\n", rs.getString("aguesses"));
                     break;
                 default:
