@@ -138,7 +138,7 @@ public class IT_database
         try
         {
             conn = DriverManager.getConnection(url);
-            System.out.println("Opened database successfully (stats test)");
+            System.out.println("Opened database successfully (grab stats)");
 
 
 
@@ -166,7 +166,7 @@ public class IT_database
                     break;
                 case 1: // grab average guesses
                     statValue = rs.getString("aguesses");
-                    System.out.printf("Returning average guesses: %s\n", rs.getString("wins"));
+                    System.out.printf("Returning average guesses: %s\n", rs.getString("aguesses"));
                     break;
                 default:
                     statValue = "0";
@@ -186,7 +186,7 @@ public class IT_database
             try {
                 if (conn != null) {
                     conn.close();
-                    System.out.println("Closed database successfully (stats test)\n");
+                    System.out.println("Closed database successfully (grab stats)\n");
                 }
             } catch (SQLException ex) {
                 System.out.println(ex.getMessage());
