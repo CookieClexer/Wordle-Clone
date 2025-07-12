@@ -13,6 +13,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -153,6 +154,9 @@ public class IT_main extends Application
                     'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K',
                     'L', 'Y', 'X', 'C', 'V', 'B', 'N', 'M'};
 
+            boolean[] keysUsed = new boolean[26];
+            Arrays.fill(keysUsed, false);
+
             Button backspace = new Button("⌫");
             Button enter = new Button("↵");
 
@@ -277,7 +281,6 @@ public class IT_main extends Application
                         if (!wordInput.equals(wordToGuess.get())) // wenn nicht richtiges wort schau ob echtes wort
                         {
                             System.out.print("WORD not GUESSED!\n");
-                            won = false;
                             inputLabel.setText("");
                             boolean[] used = new boolean[5];
 
@@ -291,15 +294,22 @@ public class IT_main extends Application
                                     //Check for letter at correct location of word
                                     if (wordInput.charAt(i) == wordToGuess.get().charAt(i)) {
                                         guess_labels[guess_index].getStyleClass().add("correct_guess");
+                                        keys[keyMap.get(String.valueOf(wordInput.charAt(i)))].getStyleClass().add("correct_guess");
                                         used[i] = true;
+
                                     } else if (!guess_labels[guess_index].getStyleClass().contains("correct_guess")) {
                                         for (int k = 0; k < 5; k++) {
                                             if (wordInput.charAt(i) == wordToGuess.get().charAt(k) && !used[k]) {
                                                 guess_labels[guess_index].getStyleClass().add("partial_correct_guess");
+                                                keys[keyMap.get(String.valueOf(wordInput.charAt(i)))].getStyleClass().add("partial_correct_guess");
+
                                             }
                                         }
                                     }
                                     guess_labels[guess_index].getStyleClass().add("wrong_guess");
+                                    keys[keyMap.get(String.valueOf(wordInput.charAt(i)))].getStyleClass().add("wrong_guess");
+
+
                                 }
                                 total_guesses.getAndIncrement();
                             } else {
@@ -311,6 +321,9 @@ public class IT_main extends Application
                                 int guess_index = 5 * total_guesses.get() + i;
                                 guess_labels[guess_index].setText(String.valueOf(wordInput.charAt(i)));
                                 guess_labels[guess_index].getStyleClass().add("correct_guess");
+                                keys[keyMap.get(String.valueOf(wordInput.charAt(i)))].getStyleClass().add("correct_guess");
+
+
                             }
                             System.out.print("WORD GUESSED!\n");
 
