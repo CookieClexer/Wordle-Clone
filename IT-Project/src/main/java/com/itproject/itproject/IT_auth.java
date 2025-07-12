@@ -12,6 +12,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import javax.swing.*;
 import java.io.IOException;
 
 
@@ -65,7 +66,7 @@ public class IT_auth
         Label usr_label = new Label("Username: ");
         Label psw_label = new Label("Password: ");
         Label login_label = new Label();
-        Label failed_label = new Label();
+        Label status_label = new Label();
         TextField usnField = new TextField();
         PasswordField pwdField = new PasswordField();
         Button confirm_button = new Button("Confirm");
@@ -76,7 +77,7 @@ public class IT_auth
         HBox H3 = new HBox(psw_label, pwdField);
         HBox H4 = new HBox(register_button);
         HBox H5 = new HBox(confirm_button);
-        HBox H6 = new HBox(failed_label);
+        HBox H6 = new HBox(status_label);
 
         VBox V1 = new VBox(H1, H2, H3, H4, H5, H6);
 
@@ -111,7 +112,14 @@ public class IT_auth
         login_pane.setCenter(V1);
 
         register_button.setOnAction(event ->{
-            System.out.println("Register Button Pressed");
+            username = usnField.getText();
+            String pwdInput = pwdField.getText();
+
+            if (db.registerAccount(username, pwdInput))
+                status_label.setText("Registration Successful! You can login now!");
+            else
+                status_label.setText("Registration failed! Try again later...");
+
         });
 
         confirm_button.setOnAction(e ->{
@@ -125,14 +133,14 @@ public class IT_auth
 
                 if (authStatus)
                 {
-                    failed_label.setText("");
+                    status_label.setText("");
                     setUid();
                     IT_main.MainScene.show(stage);
                 }
 
                 else
                 {
-                    failed_label.setText("Invalid Login Data!");
+                    status_label.setText("Invalid Login Data!");
                 }
             } catch (IOException ex)
             {

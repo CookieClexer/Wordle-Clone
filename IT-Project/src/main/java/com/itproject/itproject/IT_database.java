@@ -89,6 +89,52 @@ public class IT_database
         return check;
     }
 
+    public boolean registerAccount(String username, String password)
+    {
+        boolean regStatus = false;
+
+        String url = "jdbc:sqlite:../IT-Project/IT-Project/src/main/resources/com/itproject/itproject/IT.db";
+        String sqlCreate = "INSERT INTO users (username, password)\n" +
+                    "VALUES ('"+ username +"', '"+ password +"');";
+        String sqlCheck = "SELECT * FROM stats WHERE username = " + username;
+
+
+        try
+        {
+            conn = DriverManager.getConnection(url);
+            System.out.println("\nOpened database successfully (registration)");
+
+
+            Statement stmtCreate = conn.createStatement();
+            Statement stmtCheck = conn.createStatement();
+
+            stmtCreate.executeQuery(sqlCreate);
+
+            ResultSet rs = stmtCheck.executeQuery(sqlCheck);
+
+
+                System.out.printf("Registration was Successfully! (Database created user)\n");
+                regStatus = true;
+
+        } catch (SQLException e)
+        {
+            System.out.println(e.getMessage());
+        } finally
+        {
+            try {
+                if (conn != null) {
+                    conn.close();
+                    System.out.println("Closed database successfully (registration)\n");
+                }
+            } catch (SQLException ex) {
+                System.out.println(ex.getMessage());
+            }
+        }
+
+
+        return regStatus;
+    }
+
     public int searchUid(String usn)
     {
         int id = 0;
