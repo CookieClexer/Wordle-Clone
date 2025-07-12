@@ -15,7 +15,7 @@ public class IT_database
         try
         {
             conn = DriverManager.getConnection(url);
-            System.out.println("Opened database successfully (startup test)");
+            System.out.println("\nOpened database successfully (startup test)");
 
             Statement stmt = conn.createStatement();
             ResultSet rs = stmt.executeQuery(sql);
@@ -50,7 +50,7 @@ public class IT_database
         try
         {
             conn = DriverManager.getConnection(url);
-            System.out.println("Opened database successfully (Datacheck)");
+            System.out.println("\nOpened database successfully (Datacheck)");
 
             Statement stmt = conn.createStatement();
             ResultSet rs = stmt.executeQuery(sql);
@@ -98,7 +98,7 @@ public class IT_database
         try
         {
             conn = DriverManager.getConnection(url);
-            System.out.println("Opened database successfully (setUid)");
+            System.out.println("\nOpened database successfully (setUid)");
 
             Statement stmt = conn.createStatement();
             ResultSet rs = stmt.executeQuery(sql);
@@ -127,7 +127,7 @@ public class IT_database
         return id;
     }
 
-    public String getStats(int uID, int statType) //statType 0 = wins; statType 1 = averageguesses
+    public String getStats(int uID, int statType) //statType 0 = gamesplayed; statType 1 = wins; statType 2 = averageguesses;
     {
         String statValue = "";
 
@@ -138,7 +138,7 @@ public class IT_database
         try
         {
             conn = DriverManager.getConnection(url);
-            System.out.println("Opened database successfully (grab stats)");
+            System.out.println("\nOpened database successfully (grab stats)");
 
 
 
@@ -148,23 +148,27 @@ public class IT_database
             if (rs.getInt("sid") == 0)
             {
 
-                ResultSet mkNew = stmt.executeQuery("INSERT INTO stats (uid, wins, aguesses)\n" +
-                                                    "VALUES ('"+ uID +"', '0', '0');");
+                ResultSet mkNew = stmt.executeQuery("INSERT INTO stats (uid, wins, aguesses, games)\n" +
+                                                    "VALUES ('"+ uID +"', '0', '0', '0');");
                 rs = stmt.executeQuery(sql);
             }
 
 
 
 
-            System.out.printf("StatID: %d | UID: %d | Wins: %s | Average guesses: %s\n", rs.getInt("sid"), uID, rs.getString("wins"), rs.getString("aguesses"));
+            System.out.printf("StatID: %d | UID: %d | Games: %s | Wins: %s | Average guesses: %s\n", rs.getInt("sid"), uID, rs.getString("games"), rs.getString("wins"), rs.getString("aguesses"));
 
             switch (statType)
             {
-                case 0: //grab wins;
+                case 0: //grab games;
+                    statValue = rs.getString("games");
+                    System.out.printf("Returning Games: %s\n", rs.getString("games"));
+                    break;
+                case 1: //grab wins;
                     statValue = rs.getString("wins");
                     System.out.printf("Returning Wins: %s\n", rs.getString("wins"));
                     break;
-                case 1: // grab average guesses
+                case 2: // grab average guesses
                     statValue = rs.getString("aguesses");
                     System.out.printf("Returning average guesses: %s\n", rs.getString("aguesses"));
                     break;
@@ -195,5 +199,77 @@ public class IT_database
 
         return statValue;
     }
+
+    public void setStats(int uID, int statType, int value) //statType 0 = games; statType 1 = wins; statType 2 = averageguesses;
+    {
+        String url = "jdbc:sqlite:../IT-Project/IT-Project/src/main/resources/com/itproject/itproject/IT.db";
+        String sql = "SELECT * FROM stats WHERE uid = "+ uID;
+
+
+        try
+        {
+            conn = DriverManager.getConnection(url);
+            System.out.println("\nOpened database successfully (set stats)");
+
+
+
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery(sql);
+
+            if (rs.getInt("sid") == 0)
+            {
+
+                ResultSet mkNew = stmt.executeQuery("INSERT INTO stats (uid, wins, aguesses, games)\n" +
+                        "VALUES ('"+ uID +"', '0', '0', '0');");
+                rs = stmt.executeQuery(sql);
+            }
+
+
+
+
+            System.out.printf("StatID: %d | UID: %d | Games: %s | Wins: %s | Average guesses: %s\n", rs.getInt("sid"), uID, rs.getString("games"), rs.getString("wins"), rs.getString("aguesses"));
+
+
+            switch (statType)
+            {
+                case 0: //grab games;
+                    stmt.executeQuery("UPDATE stats "+
+                                                        "SET games = games + "+ value + " WHERE uid = " + uID);
+                    System.out.printf("New Games: %s\n", rs.getString("games"));
+                    break;
+                case 1: //grab wins;
+                    stmt.executeQuery("UPDATE stats "+
+                            "SET wins = wins + "+ value + " WHERE uid = " + uID);
+                    System.out.printf("New Wins: %s\n", rs.getString("wins"));
+                    break;
+                case 2: // grab average guesses
+                    stmt.executeQuery("UPDATE stats "+
+                            "SET aguesses = aguesses + "+ value + " WHERE uid = " + uID);
+                    System.out.printf("New average guesses: %s\n", rs.getString("aguesses"));
+                    break;
+                default:
+                    System.out.printf("Invalid statype\n");
+                    break;
+            }
+
+            // add info if db not connected
+
+        } catch (SQLException e)
+        {
+            System.out.println(e.getMessage());
+        } finally
+        {
+            try {
+                if (conn != null) {
+                    conn.close();
+                    System.out.println("Closed database successfully (set stats)\n");
+                }
+            } catch (SQLException ex) {
+                System.out.println(ex.getMessage());
+            }
+        }
+
+    }
+
 
 }
