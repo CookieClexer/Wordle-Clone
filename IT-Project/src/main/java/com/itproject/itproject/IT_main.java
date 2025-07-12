@@ -123,6 +123,7 @@ public class IT_main extends Application
             //Input Label
 
             Label inputLabel = new Label();
+
             inputLabel.setAlignment(Pos.CENTER);
             inputLabel.setPadding(new Insets(10));
 
@@ -252,17 +253,27 @@ public class IT_main extends Application
                 stat2stat.setText(db.getStats(auth.getUiD(), 2));
             });
 
+            AtomicInteger total_guesses = new AtomicInteger();
+            AtomicBoolean roundFinished = new AtomicBoolean(false);
+            AtomicInteger numChar = new AtomicInteger(0);
+
             backspace.setOnAction(actionEvent ->
             {
                 if (!inputLabel.getText().trim().isEmpty())
                 {
+                    int guess_index = 5 * total_guesses.get() + numChar.decrementAndGet();
+                    if(guess_index >= total_guesses.get() * 5)
+                    {
+                        guess_labels[guess_index].setText("");
+                    } else
+                    {
+                        numChar.incrementAndGet();
+                    }
+
                     String input = inputLabel.getText();
                     inputLabel.setText((input.substring(0, input.length()-1)).strip());
                 }
             });
-
-            AtomicInteger total_guesses = new AtomicInteger();
-            AtomicBoolean roundFinished = new AtomicBoolean(false);
 
             enter.setOnAction(actionEvent ->
             {
@@ -282,11 +293,12 @@ public class IT_main extends Application
                         if (!wordInput.equals(wordToGuess.get())) // wenn nicht richtiges wort schau ob echtes wort
                         {
                             System.out.print("WORD not GUESSED!\n");
-                            inputLabel.setText("");
                             boolean[] used = new boolean[5];
 
                             if (actualWord) {
                                 infoLine1.setText("");
+                                inputLabel.setText("");
+                                numChar.set(0);
                                 for (int i = 0; i < 5; i++) {
                                     //Place all letter in individual labels
                                     int guess_index = 5 * total_guesses.get() + i;
@@ -381,17 +393,27 @@ public class IT_main extends Application
                     infoLine1.setText("");
                     infoLine2.setText("");
                     inputLabel.setText("");
+                    numChar.set(0);
 
                     roundFinished.set(false);
                 }
             });
 
+
             for (int i = 0; i < keys.length; i++)
             {
                 int finalI = i;
 
+                //Every time, A key is pressed on the On-Screen Keyboard, add it to the input label
                 keys[i].setOnAction(e ->
                 {
+                    int guess_index = 5 * total_guesses.get() + numChar.get();
+                    if (guess_index <= 5 * total_guesses.get() + 4)
+                    {
+                        guess_labels[guess_index].setText(String.valueOf(keysChar[finalI]));
+                        numChar.getAndIncrement();
+                    }
+
                     if (inputLabel.getText().isEmpty())
                     {
                         inputLabel.setText(String.valueOf(keysChar[finalI]));
@@ -401,42 +423,52 @@ public class IT_main extends Application
                         inputLabel.setText(inPrev + String.valueOf(keysChar[finalI]));
                     }
                 });
+            }
 
-                scene.setOnKeyPressed(new EventHandler<KeyEvent>()
+            //Whenever any key on keyboard is pressed
+            scene.setOnKeyPressed(new EventHandler<KeyEvent>()
+            {
+                @Override
+                public void handle(KeyEvent keyEvent)
                 {
-                    @Override
-                    public void handle(KeyEvent keyEvent)
+                    //check whether pressed key is on keyboard
+                    try
                     {
-                        try
+                        keyboardInput = keyMap.get(keyEvent.getCode().toString());
+                        System.out.printf("Key pressed: %s (%d)\n", keyEvent.getCode(), keyboardInput);
+
+                        int guess_index = 5 * total_guesses.get() + numChar.get();
+                        if (guess_index <= 5 * total_guesses.get() + 4)
                         {
-                            keyboardInput = keyMap.get(keyEvent.getCode().toString());
-                            System.out.printf("Key pressed: %s (%d)\n", keyEvent.getCode(), keyboardInput);
-                        } catch (Exception e) {
-                            System.out.println("non letter key pressed");
+                            guess_labels[guess_index].setText(String.valueOf(keysChar[keyboardInput]));
+                            numChar.getAndIncrement();
                         }
 
+                        if (inputLabel.getText().isEmpty())
+                        {
+                            inputLabel.setText(String.valueOf(keysChar[keyboardInput]));
+                        } else if(inputLabel.getText().length() < 5)
+                        {
+                            String inPrev = inputLabel.getText();
+                            inputLabel.setText(inPrev + String.valueOf(keysChar[keyboardInput]));
+                        }
+
+                    } catch (Exception e) {
+                        //fire non-mapped keys when pressed
                         if(keyEvent.getCode().toString().equals("BACK_SPACE"))
                         {
                             backspace.fire();
                         }
+
                         else if(keyEvent.getCode().toString().equals("ENTER"))
                         {
                             enter.fire();
-                        }
-                        else if (inputLabel.getText().isEmpty())
-                        {
-                            keyboardInput = keyMap.get(keyEvent.getCode().toString());
-                            inputLabel.setText(String.valueOf(keysChar[keyboardInput]));
-                        } else if(inputLabel.getText().length() < 5)
-                        {
-                            keyboardInput = keyMap.get(keyEvent.getCode().toString());
-
-                            String inPrev = inputLabel.getText();
-                            inputLabel.setText(inPrev + String.valueOf(keysChar[keyboardInput]));
+                        } else {
+                            System.out.println("non keyboard-key pressed");
                         }
                     }
-                });
-            }
+                }
+            });
         }
     }
 
