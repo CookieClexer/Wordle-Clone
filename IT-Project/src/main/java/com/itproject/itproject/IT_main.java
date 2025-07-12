@@ -13,6 +13,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -275,6 +276,9 @@ public class IT_main extends Application
                 }
             });
 
+            String[] listOfGuesses = new String[6];
+            Arrays.fill(listOfGuesses, "");
+
             enter.setOnAction(actionEvent ->
             {
                 if (!roundFinished.get()) {
@@ -294,8 +298,16 @@ public class IT_main extends Application
                         {
                             System.out.print("WORD not GUESSED!\n");
                             boolean[] used = new boolean[5];
-
-                            if (actualWord) {
+                            boolean alreadyGuessed = false;
+                            for (int i = 0; i < 6; i++) {
+                                if (listOfGuesses[i].equals(wordInput)) {
+                                    alreadyGuessed = true;
+                                    break;
+                                }
+                            }
+                            if (actualWord && !alreadyGuessed) {
+                                //At this point it counts as a guess
+                                listOfGuesses[total_guesses.get()] = wordInput;
                                 infoLine1.setText("");
                                 inputLabel.setText("");
                                 numChar.set(0);
@@ -325,6 +337,9 @@ public class IT_main extends Application
 
                                 }
                                 total_guesses.getAndIncrement();
+                            } else if (alreadyGuessed) {
+                                System.out.print("Word already Guessed\n");
+                                infoLine1.setText("Word already Guessed");
                             } else {
                                 System.out.print("Word not found\n");
                                 infoLine1.setText("Word not found");
