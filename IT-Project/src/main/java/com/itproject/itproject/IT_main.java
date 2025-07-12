@@ -13,7 +13,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -59,16 +58,67 @@ public class IT_main extends Application
 
             constants.setSize(stage, scene);
 
+            //Stat UI-Components
+
+            //Labels to show all the stats:
+
+            Label stat1name = new Label("Number of wins: ");
+            Label stat1stat = new Label();
+            Label stat2name = new Label("Average Guesses: ");
+            Label stat2stat = new Label();
+
+            HBox stat1 = new HBox(stat1name, stat1stat);
+            HBox stat2 = new HBox(stat2name, stat2stat);
+
+            stat1.setAlignment(Pos.CENTER);
+            stat1.setPadding(new Insets(15));
+            stat1.setSpacing(10);
+
+            stat2.setAlignment(Pos.CENTER);
+            stat2.setPadding(new Insets(15));
+            stat2.setSpacing(10);
+
+            //Label to show Username
+
+            Label statUsnLabel = new Label("User: ");
+            Label statUsn =  new Label();
+
+            HBox usn = new HBox(statUsnLabel, statUsn);
+
+            usn.setAlignment(Pos.CENTER);
+            usn.setPadding(new Insets(15));
+            usn.setSpacing(10);
+
+            //Button to return to main scene
+
+            Button back = new Button("Back");
+
+            back.setFocusTraversable(false);
+
+            HBox backButton = new HBox(back);
+            backButton.setAlignment(Pos.TOP_RIGHT);
+            backButton.setSpacing(10);
+            backButton.setPadding(new Insets(10));
+
+            //VBox for Stat-Scene
+
+            VBox V_Statistics = new VBox(backButton,usn, stat1, stat2);
+            V_Statistics.setAlignment(Pos.CENTER);
+            V_Statistics.setPadding(new Insets(15));
+            V_Statistics.setSpacing(10);
+
+            //Game UI-Components
+
+            //Input Label
+
             Label inputLabel = new Label();
             inputLabel.setAlignment(Pos.CENTER);
             inputLabel.setPadding(new Insets(40));
 
-            Button[] keys = new Button[26];
-            char[] keysChar = { 'Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O',
-                    'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K',
-                    'L', 'Y', 'X', 'C', 'V', 'B', 'N', 'M'};
+            //Labels to show all guesses in
 
             Label[] guess = new Label[30];
+
             HBox[] guess_rows = new HBox[6];
 
             for(int i = 0; i < 6; i++) {
@@ -76,14 +126,21 @@ public class IT_main extends Application
                 guess_rows[i].setSpacing(10);
                 guess_rows[i].setAlignment(Pos.CENTER);
                 guess_rows[i].setPadding(new Insets(15));
-                    for(int k = 0; k < 5; k++) {
-                        int index = i * 5 + k;
-                        guess[index] = new Label();
-                        guess[index].getStyleClass().add("guess_label");
-                        guess[index].setAlignment(Pos.CENTER);
-                        guess_rows[i].getChildren().add(guess[index]);
-                    }
+                for(int k = 0; k < 5; k++) {
+                    int index = i * 5 + k;
+                    guess[index] = new Label();
+                    guess[index].getStyleClass().add("guess_label");
+                    guess[index].setAlignment(Pos.CENTER);
+                    guess_rows[i].getChildren().add(guess[index]);
+                }
             }
+
+            //Keyboard
+
+            Button[] keys = new Button[26];
+            char[] keysChar = { 'Q', 'W', 'E', 'R', 'T', 'Z', 'U', 'I', 'O',
+                    'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K',
+                    'L', 'Y', 'X', 'C', 'V', 'B', 'N', 'M'};
 
             Button backspace = new Button("⌫");
             Button enter = new Button("↵");
@@ -96,15 +153,12 @@ public class IT_main extends Application
                 keyMap.put(String.valueOf(keysChar[i]), i);
             }
 
-            System.out.println(keyMap);
-
             for (int i = 0; i < keysChar.length; i++) {
                 keys[i] = new Button(String.valueOf(keysChar[i]));
                 keys[i].setFocusTraversable(false);
             }
 
             int index = 0, row1Length = 9, row2Length = 8, row3Length = 9;
-
 
             HBox row1 = new HBox();
             for (int i = 0; i < row1Length; i++) {
@@ -135,12 +189,40 @@ public class IT_main extends Application
             row3.setPadding(new Insets(15));
             row3.setSpacing(10);
 
-            VBox V1 = new VBox(guess_rows[0], guess_rows[1], guess_rows[2], guess_rows[3], guess_rows[4], guess_rows[5], inputLabel, row1, row2, row3);
-            V1.setAlignment(Pos.CENTER);
-            V1.setPadding(new Insets(15));
-            V1.setSpacing(10);
+            //Stat Button
 
-            pane.setCenter(V1);
+            Button stats = new Button("View Statistics");
+            stats.setFocusTraversable(false);
+            HBox StatButton = new HBox(stats);
+
+            StatButton.setAlignment(Pos.TOP_RIGHT);
+            StatButton.setSpacing(10);
+            StatButton.setPadding(new Insets(10));
+
+            //Vbox for main Game-Scene
+
+            VBox V_Game = new VBox(StatButton, guess_rows[0], guess_rows[1], guess_rows[2], guess_rows[3], guess_rows[4], guess_rows[5], inputLabel, row1, row2, row3);
+            V_Game.setAlignment(Pos.CENTER);
+            V_Game.setPadding(new Insets(15));
+            V_Game.setSpacing(10);
+
+            pane.setCenter(V_Game);
+
+            //End of UI-Declaration
+
+            back.setOnAction(event -> {
+                pane.getChildren().clear();
+                pane.setCenter(V_Game);
+            });
+
+            stats.setOnAction(event -> {
+                pane.getChildren().clear();
+                pane.setCenter(V_Statistics);
+                statUsn.setText(auth.getUsername());
+                stat1stat.setText(db.getStats(auth.getUiD(), 1));
+                stat2stat.setText(db.getStats(auth.getUiD(), 2));
+            });
+
             backspace.setOnAction(actionEvent ->
             {
                 if (!inputLabel.getText().trim().isEmpty())
@@ -211,7 +293,6 @@ public class IT_main extends Application
                             int guess_index = 5 * guesses.get() + i;
                             guess[guess_index].setText(String.valueOf(wordInput.charAt(i)));
                             guess[guess_index].getStyleClass().add("correct_guess");
-
                         }
                     }
                 }
