@@ -1,15 +1,15 @@
 package com.itproject.itproject;
 
+import javax.xml.transform.Result;
 import java.sql.*;
 
 public class IT_database
 {
     private Connection conn = null;
+    private String url = "jdbc:sqlite:../IT-Project/IT-Project/src/main/resources/com/itproject/itproject/IT.db";
 
     public void opendb()
     {
-
-        String url = "jdbc:sqlite:../IT-Project/IT-Project/src/main/resources/com/itproject/itproject/IT.db";
         String sql = "SELECT * FROM users WHERE ID = 2";
 
         try
@@ -43,8 +43,6 @@ public class IT_database
     public boolean checkData(String usn, String pwd)
     {
         boolean check = false;
-
-        String url = "jdbc:sqlite:../IT-Project/IT-Project/src/main/resources/com/itproject/itproject/IT.db";
         String sql = "SELECT * FROM users WHERE username = '"+ usn +"'";
 
         try
@@ -89,32 +87,23 @@ public class IT_database
         return check;
     }
 
-    public boolean registerAccount(String username, String password)
+    public void registerAccount(String username, String password)
     {
-        boolean regStatus = false;
-
-        String url = "jdbc:sqlite:../IT-Project/IT-Project/src/main/resources/com/itproject/itproject/IT.db";
-        String sqlCreate = "INSERT INTO users (username, password)\n" +
+        String sqlCreateUser = "INSERT INTO users (username, password)\n" +
                     "VALUES ('"+ username +"', '"+ password +"');";
-        String sqlCheck = "SELECT * FROM stats WHERE username = " + username;
 
 
         try
         {
             conn = DriverManager.getConnection(url);
-            System.out.println("\nOpened database successfully (registration)");
 
 
             Statement stmtCreate = conn.createStatement();
-            Statement stmtCheck = conn.createStatement();
-
-            stmtCreate.executeQuery(sqlCreate);
-
-            ResultSet rs = stmtCheck.executeQuery(sqlCheck);
 
 
-                System.out.printf("Registration was Successfully! (Database created user)\n");
-                regStatus = true;
+            stmtCreate.executeQuery(sqlCreateUser);
+
+
 
         } catch (SQLException e)
         {
@@ -124,7 +113,6 @@ public class IT_database
             try {
                 if (conn != null) {
                     conn.close();
-                    System.out.println("Closed database successfully (registration)\n");
                 }
             } catch (SQLException ex) {
                 System.out.println(ex.getMessage());
@@ -132,13 +120,106 @@ public class IT_database
         }
 
 
+    }
+
+    private boolean secureReg(String username)
+    {
+        boolean secure = false;
+        String sql = "SELECT * FROM users WHERE username = '"+ username +"'";
+
+        try {
+            conn = DriverManager.getConnection(url);
+            System.out.println("\nOpened database successfully (secureReg)");
+
+
+            Statement stmt = conn.createStatement();
+
+
+            ResultSet rs = stmt.executeQuery(sql);
+
+            System.out.printf("[secureReg-CheckData] Id: %d | username: %s\n", rs.getInt("id"), rs.getString("username"));
+
+
+            if (rs.getInt("id") != 0) {
+                System.out.printf("[secureReg] There is already an user by this name!\n");
+                secure = false;
+            }
+
+            if (rs.getInt("id") == 0)
+            {
+                System.out.printf("[secureReg] No existing user found\n");
+                secure = true;
+            }
+
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        } finally {
+            try {
+                if (conn != null) {
+                    conn.close();
+                    System.out.println("Closed database successfully (secureReg)\n");
+                }
+            } catch (SQLException ex) {
+                System.out.println(ex.getMessage());
+            }
+        }
+
+        return secure;
+
+    }
+
+
+    public boolean registration (String username, String password)
+    {
+        boolean regStatus = false;
+
+        String sqlCheck = "SELECT * FROM users WHERE username = '" + username + "'";
+
+        if (secureReg(username)) {
+            registerAccount(username, password);
+
+            try {
+                conn = DriverManager.getConnection(url);
+                System.out.println("\nOpened database successfully (Registration)");
+
+
+                Statement stmt = conn.createStatement();
+
+
+                ResultSet rs = stmt.executeQuery(sqlCheck);
+
+                System.out.printf("[New User] Id: %d | username: %s\n", rs.getInt("id"), rs.getString("username"));
+
+
+                if (rs.getInt("id") == 0) {
+                    System.out.printf("Registration Failed! (Database created user)\n");
+                }
+                {
+                    System.out.printf("Registration was Successfully! (Database created user)\n");
+                    regStatus = true;
+                }
+
+            } catch (SQLException e) {
+                System.out.println(e.getMessage());
+            } finally {
+                try {
+                    if (conn != null) {
+                        conn.close();
+                        System.out.println("Closed database successfully (Registration)\n");
+                    }
+                } catch (SQLException ex) {
+                    System.out.println(ex.getMessage());
+                }
+            }
+        }
+
         return regStatus;
+
     }
 
     public int searchUid(String usn)
     {
         int id = 0;
-        String url = "jdbc:sqlite:../IT-Project/IT-Project/src/main/resources/com/itproject/itproject/IT.db";
         String sql = "SELECT * FROM users WHERE username = '"+ usn +"'";
 
         try
@@ -176,8 +257,6 @@ public class IT_database
     public String getStats(int uID, int statType) //statType 0 = gamesplayed; statType 1 = wins; statType 2 = averageguesses;
     {
         String statValue = "";
-
-        String url = "jdbc:sqlite:../IT-Project/IT-Project/src/main/resources/com/itproject/itproject/IT.db";
         String sql = "SELECT * FROM stats WHERE uid = "+ uID;
 
 
@@ -248,7 +327,6 @@ public class IT_database
 
     public void setStats(int uID, int statType, int value) //statType 0 = games; statType 1 = wins; statType 2 = averageguesses;
     {
-        String url = "jdbc:sqlite:../IT-Project/IT-Project/src/main/resources/com/itproject/itproject/IT.db";
         String sql = "SELECT * FROM stats WHERE uid = "+ uID;
 
 

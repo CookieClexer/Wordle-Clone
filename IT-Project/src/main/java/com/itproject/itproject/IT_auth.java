@@ -115,7 +115,7 @@ public class IT_auth
             username = usnField.getText();
             String pwdInput = pwdField.getText();
 
-            if (db.registerAccount(username, pwdInput))
+            if (db.registration(username, pwdInput))
                 status_label.setText("Registration Successful! You can login now!");
             else
                 status_label.setText("Registration failed! Try again later...");
