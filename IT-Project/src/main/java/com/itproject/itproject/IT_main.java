@@ -72,7 +72,7 @@ public class IT_main extends Application
             stage.setScene(scene);
             stage.show();
 
-            constants.setSize(stage, scene);
+            constants.setSize(stage);
 
             // === Stat UI-Components ===
 
