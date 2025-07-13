@@ -3,26 +3,25 @@ package com.itproject.itproject;
 import java.sql.*;
 import java.util.Objects;
 
-public class IT_database
+public class IT_database // Class for all database related methods
 {
     private Connection conn = null;
-    private String url = "jdbc:sqlite:" + Objects.requireNonNull(IT_main.MainScene.class.getResource("IT.db")) ; // old = ../IT-Project/IT-Project/src/main/resources/com/itproject/itproject/IT.db
+    private String url = "jdbc:sqlite:" + Objects.requireNonNull(IT_main.MainScene.class.getResource("IT.db")) ; // Location of Database (Needs to be changed if database files is moved!)
 
-    public void opendb()
+    public void opendb() // Method to check whether database is found and connected
     {
         String sql = "SELECT * FROM users WHERE ID = 2";
 
         try
         {
-            conn = DriverManager.getConnection(url);
-            System.out.println("\nOpened database successfully (startup test)");
+            conn = DriverManager.getConnection(url); // Open connection to database
+            System.out.println("\nOpened database successfully (Connection test)");
 
             Statement stmt = conn.createStatement();
-            ResultSet rs = stmt.executeQuery(sql);
+            ResultSet rs = stmt.executeQuery(sql); // Searching user by user-ID 2 in database, to check if this is possible
 
             System.out.printf("DB Connection: %s\n", rs.getString("username"));
 
-            // add info if db not connected
 
         } catch (SQLException e)
         {
@@ -31,8 +30,8 @@ public class IT_database
         {
             try {
                 if (conn != null) {
-                    conn.close();
-                    System.out.println("Closed database successfully (startup test)\n");
+                    conn.close(); // Close connection to database
+                    System.out.println("Closed database successfully (Connection test)\n");
                 }
             } catch (SQLException ex) {
                 System.out.println(ex.getMessage());
@@ -40,32 +39,32 @@ public class IT_database
         }
     }
 
-    public boolean checkData(String usn, String pwd)
+    public boolean checkData(String usn, String pwd) // Method to verify the login information provided by the user
     {
         boolean check = false;
-        String sql = "SELECT * FROM users WHERE username = '"+ usn +"'";
+        String sql = "SELECT * FROM users WHERE username = '"+ usn +"'"; // Username to find the correct account
 
         try
         {
-            conn = DriverManager.getConnection(url);
+            conn = DriverManager.getConnection(url); // Open connection to database
             System.out.println("\nOpened database successfully (Datacheck)");
 
             Statement stmt = conn.createStatement();
             ResultSet rs = stmt.executeQuery(sql);
 
-            if (pwd.equals(rs.getString("password")))
+            if (pwd.equals(rs.getString("password"))) // Check if password matches the one form the provided username
             {
                 System.out.printf("Logged in successfully as %s\n", rs.getString("username"));
                 check = true;
 
             }
-            else
+            else // If the password or username provided, are incorrect
             {
                 System.out.printf("Wrond Login-Data!\n");
                 check = false;
             }
 
-        } catch (SQLException e)
+        } catch (SQLException e) // If there is any database connection problem, blocking login request
         {
             System.out.printf("Wrond Login-Data!\n");
             check = false;
@@ -75,7 +74,7 @@ public class IT_database
         {
             try {
                 if (conn != null) {
-                    conn.close();
+                    conn.close(); // Close connection to database
                     System.out.println("Closed database successfully (Datacheck)\n");
 
                 }
@@ -87,19 +86,17 @@ public class IT_database
         return check;
     }
 
-    public void registerAccount(String username, String password)
+    private void registerAccount(String username, String password) // Method for the account registration
     {
         String sqlCreateUser = "INSERT INTO users (username, password)\n" +
-                    "VALUES ('"+ username +"', '"+ password +"');";
+                    "VALUES ('"+ username +"', '"+ password +"');"; // Database call to create new entry with username and password
 
 
         try
         {
-            conn = DriverManager.getConnection(url);
-
+            conn = DriverManager.getConnection(url); // Open connection to database
 
             Statement stmtCreate = conn.createStatement();
-
 
             stmtCreate.executeQuery(sqlCreateUser);
 
@@ -112,7 +109,7 @@ public class IT_database
         {
             try {
                 if (conn != null) {
-                    conn.close();
+                    conn.close(); // Close connection to database
                 }
             } catch (SQLException ex) {
                 System.out.println(ex.getMessage());
@@ -122,13 +119,13 @@ public class IT_database
 
     }
 
-    private boolean secureReg(String username)
+    private boolean secureReg(String username) // Method to check if there is already an user existing by the inputted name
     {
         boolean secure = false;
         String sql = "SELECT * FROM users WHERE username = '"+ username +"'";
 
         try {
-            conn = DriverManager.getConnection(url);
+            conn = DriverManager.getConnection(url); // Open connection to database
             System.out.println("\nOpened database successfully (secureReg)");
 
 
@@ -156,7 +153,7 @@ public class IT_database
         } finally {
             try {
                 if (conn != null) {
-                    conn.close();
+                    conn.close(); // Close connection to database
                     System.out.println("Closed database successfully (secureReg)\n");
                 }
             } catch (SQLException ex) {
@@ -169,17 +166,17 @@ public class IT_database
     }
 
 
-    public boolean registration (String username, String password)
+    public boolean registration (String username, String password) // Method to create a new user account
     {
         boolean regStatus = false;
 
         String sqlCheck = "SELECT * FROM users WHERE username = '" + username + "'";
 
-        if (secureReg(username)) {
-            registerAccount(username, password);
+        if (secureReg(username)) { // Check if there is already an user by this name
+            registerAccount(username, password); // Create new user with inputted username and password
 
             try {
-                conn = DriverManager.getConnection(url);
+                conn = DriverManager.getConnection(url); // Open connection to database
                 System.out.println("\nOpened database successfully (Registration)");
 
 
@@ -191,7 +188,7 @@ public class IT_database
                 System.out.printf("[New User] Id: %d | username: %s\n", rs.getInt("id"), rs.getString("username"));
 
 
-                if (rs.getInt("id") == 0) {
+                if (rs.getInt("id") == 0) { // Check if there was a new id created for the user (If this is false, the registration did not work
                     System.out.printf("Registration Failed! (Database created user)\n");
                 }
                 {
@@ -204,7 +201,7 @@ public class IT_database
             } finally {
                 try {
                     if (conn != null) {
-                        conn.close();
+                        conn.close(); // Close connection to database
                         System.out.println("Closed database successfully (Registration)\n");
                     }
                 } catch (SQLException ex) {
@@ -238,7 +235,6 @@ public class IT_database
         {
             System.out.println(e.getMessage());
 
-            //System.exit(0);
         } finally
         {
             try {

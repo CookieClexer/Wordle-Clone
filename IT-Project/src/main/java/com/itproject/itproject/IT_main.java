@@ -52,12 +52,6 @@ public class IT_main extends Application
         {
             System.out.printf("[Account-Data] UID: %d | Username: %s\n\n", auth.getUiD(), auth.getUsername());
 
-            //uncomment to reset all stats of next user to log in
-//            for (int i = 0; i < 3; i++)
-//            {
-//                db.setStats(auth.getUiD(), i, 0);
-//
-//            }
 
             AtomicReference<String> wordToGuess = new AtomicReference<>(api.getWord());
             System.out.printf("Generated Word: %s\n", wordToGuess.get());
