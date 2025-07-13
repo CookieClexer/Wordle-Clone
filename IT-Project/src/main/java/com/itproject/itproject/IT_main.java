@@ -560,6 +560,8 @@ public class IT_main extends Application
                     inputLabel.setText("");
                     numChar.set(0);
 
+                    Arrays.fill(listOfGuesses, "");
+
                     roundFinished.set(false);
                 }
             });
@@ -568,36 +570,40 @@ public class IT_main extends Application
 
             for (int i = 0; i < keys.length; i++)
             {
-                int finalI = i;
-
-                //Every time, A key is pressed on the On-Screen Keyboard, add it to the input label
-                keys[i].setOnAction(e ->
+                if (!roundFinished.get())
                 {
-                    int guess_index = 5 * total_guesses.get() + numChar.get();
-                    if (guess_index <= 5 * total_guesses.get() + 4)
-                    {
-                        guess_labels[guess_index].setText(String.valueOf(keysChar[finalI]));
-                        numChar.getAndIncrement();
+                    int finalI = i;
 
-                        ScaleTransition inputAnimationOut = new ScaleTransition(Duration.millis(30), guess_labels[guess_index]);
-                        inputAnimationOut.setToX(1.1);
-                        inputAnimationOut.setToY(1.1);
-                        inputAnimationOut.setCycleCount(2);
-                        inputAnimationOut.setAutoReverse(true);
-
-                        inputAnimationOut.play();
-                    }
-
-                    if (inputLabel.getText().isEmpty())
+                    //Every time, A key is pressed on the On-Screen Keyboard, add it to the input label
+                    keys[i].setOnAction(e ->
                     {
-                        inputLabel.setText(String.valueOf(keysChar[finalI]));
-                    }
-                    else if(inputLabel.getText().length() < 5)
-                    {
-                        String inPrev = inputLabel.getText();
-                        inputLabel.setText(inPrev + String.valueOf(keysChar[finalI]));
-                    }
-                });
+                        int guess_index = 5 * total_guesses.get() + numChar.get();
+                        if (guess_index <= 5 * total_guesses.get() + 4)
+                        {
+                            guess_labels[guess_index].setText(String.valueOf(keysChar[finalI]));
+                            numChar.getAndIncrement();
+
+                            ScaleTransition inputAnimationOut = new ScaleTransition(Duration.millis(30), guess_labels[guess_index]);
+                            inputAnimationOut.setToX(1.1);
+                            inputAnimationOut.setToY(1.1);
+                            inputAnimationOut.setCycleCount(2);
+                            inputAnimationOut.setAutoReverse(true);
+
+                            inputAnimationOut.play();
+                        }
+
+                        if (inputLabel.getText().isEmpty())
+                        {
+                            inputLabel.setText(String.valueOf(keysChar[finalI]));
+                        }
+                        else if(inputLabel.getText().length() < 5)
+                        {
+                            String inPrev = inputLabel.getText();
+                            inputLabel.setText(inPrev + String.valueOf(keysChar[finalI]));
+                        }
+                    });
+                }
+
             }
 
             //Whenever any key on keyboard is pressed
@@ -606,7 +612,7 @@ public class IT_main extends Application
                 @Override
                 public void handle(KeyEvent keyEvent)
                 {
-                    if(pane.getChildren().contains(V_Game))
+                    if(pane.getChildren().contains(V_Game) && !roundFinished.get() || keyEvent.getCode().toString().equals("ENTER") && pane.getChildren().contains(V_Game))
                     {
                         //check whether pressed key is on keyboard
                         try
