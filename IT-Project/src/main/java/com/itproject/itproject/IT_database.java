@@ -1,6 +1,5 @@
 package com.itproject.itproject;
 
-import javax.xml.transform.Result;
 import java.sql.*;
 
 public class IT_database
@@ -325,7 +324,7 @@ public class IT_database
         return statValue;
     }
 
-    public void setStats(int uID, int statType, int value) //statType 0 = games; statType 1 = wins; statType 2 = averageguesses;
+    public void setStats(int uID, int statType, double value) //statType 0 = games; statType 1 = wins; statType 2 = averageguesses;
     {
         String sql = "SELECT * FROM stats WHERE uid = "+ uID;
 

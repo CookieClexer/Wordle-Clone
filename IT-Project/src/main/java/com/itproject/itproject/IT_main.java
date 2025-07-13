@@ -262,9 +262,9 @@ public class IT_main extends Application
                 pane.getChildren().clear();
                 pane.setCenter(V_Statistics);
                 statUsn.setText(auth.getUsername());
-                stat0stat.setText(db.getStats(auth.getUiD(), 0));
-                stat1stat.setText(db.getStats(auth.getUiD(), 1));
-                stat2stat.setText(db.getStats(auth.getUiD(), 2));
+                stat0stat.setText(String.format("%.0f", Double.parseDouble(db.getStats(auth.getUiD(), 0))));
+                stat1stat.setText(String.format("%.0f", Double.parseDouble(db.getStats(auth.getUiD(), 1))));
+                stat2stat.setText(String.format("%.2f", Double.parseDouble(db.getStats(auth.getUiD(), 2))));
             });
 
             AtomicInteger total_guesses = new AtomicInteger();
@@ -330,7 +330,7 @@ public class IT_main extends Application
                                 // increase number of game stat once the first guess was taken
                                 if(total_guesses.get() == 0)
                                 {
-                                    int gamesPlayed = Integer.parseInt(db.getStats(auth.getUiD(), 0));
+                                    double gamesPlayed = Double.parseDouble(db.getStats(auth.getUiD(), 0));
                                     gamesPlayed++;
                                     db.setStats(auth.getUiD(), 0, gamesPlayed);
                                 }
@@ -485,7 +485,7 @@ public class IT_main extends Application
 
                             if(total_guesses.get() == 0)
                             {
-                                int gamesPlayed = Integer.parseInt(db.getStats(auth.getUiD(), 0));
+                                double gamesPlayed = Double.parseDouble(db.getStats(auth.getUiD(), 0));
                                 gamesPlayed++;
                                 db.setStats(auth.getUiD(), 0, gamesPlayed);
                             }
@@ -495,11 +495,11 @@ public class IT_main extends Application
 
                             //update average guesses statistic:
                             double averageGuesses = Double.parseDouble(db.getStats(auth.getUiD(), 2));
-                            int wins = Integer.parseInt(db.getStats(auth.getUiD(), 1));
+                            double wins = Double.parseDouble(db.getStats(auth.getUiD(), 1));
 
-                            int averageGuessesInt = (int) (averageGuesses * wins + total_guesses.get()) / (wins + 1);
+                            double averageGuessesDouble = (averageGuesses * wins + total_guesses.get()) / (wins + 1);
 
-                            db.setStats(auth.getUiD(), 2, averageGuessesInt);
+                            db.setStats(auth.getUiD(), 2, averageGuessesDouble);
 
                             //Update wins statistic by adding 1
                             wins ++;

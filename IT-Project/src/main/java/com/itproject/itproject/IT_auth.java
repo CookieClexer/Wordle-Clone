@@ -12,8 +12,8 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-import javax.swing.*;
 import java.io.IOException;
+import java.util.Objects;
 
 
 public class IT_auth
@@ -60,7 +60,7 @@ public class IT_auth
         stage.setScene(login_scene);
         stage.show();
 
-        login_scene.getStylesheets().add(IT_main.MainScene.class.getResource("style.css").toExternalForm());
+        login_scene.getStylesheets().add(Objects.requireNonNull(IT_main.MainScene.class.getResource("style.css")).toExternalForm());
 
         constants.setSize(stage);
         Label usr_label = new Label("Username: ");
@@ -142,10 +142,7 @@ public class IT_auth
                 {
                     status_label.setText("Invalid Login Data!");
                 }
-            } catch (IOException ex)
-            {
-                throw new RuntimeException(ex);
-            } catch (InterruptedException ex)
+            } catch (IOException | InterruptedException ex)
             {
                 throw new RuntimeException(ex);
             }
