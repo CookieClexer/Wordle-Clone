@@ -11,6 +11,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
@@ -41,8 +42,11 @@ public class IT_main extends Application
 
 
     @Override
-
     public void start(Stage primaryStage) {
+        Image icon = new Image(Objects.requireNonNull(MainScene.class.getResource("icon.png")).toExternalForm());
+        primaryStage.getIcons().add(icon);
+        primaryStage.setTitle("IT-Project: Wordle");
+
         db.opendb();
         auth.auth(primaryStage);
     }
@@ -58,6 +62,7 @@ public class IT_main extends Application
 //                db.setStats(auth.getUiD(), i, 0);
 //
 //            }
+
 
             AtomicReference<String> wordToGuess = new AtomicReference<>(api.getWord());
             System.out.printf("Generated Word: %s\n", wordToGuess.get());
@@ -257,6 +262,8 @@ public class IT_main extends Application
                 pane.getChildren().clear();
                 pane.setCenter(V_Game);
             });
+
+
 
             stats.setOnAction(event -> {
                 pane.getChildren().clear();
@@ -468,7 +475,7 @@ public class IT_main extends Application
                                 flipIn.setToX(1);
 
                                 // Delay based on position
-                                PauseTransition delay = new PauseTransition(Duration.seconds(0.2 * finali)); // e.g., 0s, 0.2s, 0.4s, ...
+                                PauseTransition delay = new PauseTransition(Duration.seconds(0.2 * finali));
 
                                 delay.setOnFinished(e -> {
                                     flipOut.setOnFinished(e2 -> {
