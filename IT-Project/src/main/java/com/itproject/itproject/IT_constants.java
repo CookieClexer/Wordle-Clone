@@ -2,12 +2,8 @@ package com.itproject.itproject;
 
 
 import javafx.geometry.Rectangle2D;
-import javafx.scene.Scene;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-
-import java.util.HashMap;
-import java.util.Map;
 
 public class IT_constants
 {
