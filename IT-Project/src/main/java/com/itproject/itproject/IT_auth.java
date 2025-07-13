@@ -62,7 +62,7 @@ public class IT_auth
 
         login_scene.getStylesheets().add(IT_main.MainScene.class.getResource("style.css").toExternalForm());
 
-        constants.setSize(stage, login_scene);
+        constants.setSize(stage);
         Label usr_label = new Label("Username: ");
         Label psw_label = new Label("Password: ");
         Label login_label = new Label();

@@ -23,8 +23,7 @@ public class IT_constants
 
     public static final int localWordArraySize = localWordArray.length; // length of Word array
 
-    public static final void setSize(Stage st, Scene sc) //set window size and position
-    {
+    public static final void setSize(Stage st) {
         st.setWidth(wW);
         st.setHeight(wH);
 
@@ -34,13 +33,12 @@ public class IT_constants
         st.setMaxWidth(wW);
         st.setMaxHeight(wH);
 
-        //logic trash fix it
+        // Actually working centering logic ;)
         Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
-        double x = bounds.getMinX() + (bounds.getWidth() - sc.getWidth()) * 0.3;
-        double y = bounds.getMinY() + (bounds.getHeight() - sc.getHeight()) * 0.7;
+        double x = bounds.getMinX() + (bounds.getWidth() - wW) / 2;
+        double y = bounds.getMinY() + (bounds.getHeight() - wH) / 2;
         st.setX(x);
         st.setY(y);
-
-
     }
+
 }
