@@ -369,6 +369,8 @@ public class IT_main extends Application
                                             flipOut.play();
                                         });
 
+                                        used[i] = true;
+
                                         delay.play();
                                     }
                                     else if (!guess_labels[guess_index].getStyleClass().contains("correct_guess"))
@@ -401,6 +403,8 @@ public class IT_main extends Application
 
                                                 delay.play();
 
+                                                used[k] = true;
+
                                             }
                                         }
                                     }
@@ -432,6 +436,8 @@ public class IT_main extends Application
 
                                 }
                                 total_guesses.getAndIncrement();
+
+                                Arrays.fill(used, false);
                             }
                             else if (alreadyGuessed)
                             {
@@ -487,8 +493,6 @@ public class IT_main extends Application
                             total_guesses.getAndIncrement();
                             won = true;
 
-
-
                             //update average guesses statistic:
                             double averageGuesses = Double.parseDouble(db.getStats(auth.getUiD(), 2));
                             int wins = Integer.parseInt(db.getStats(auth.getUiD(), 1));
@@ -501,9 +505,6 @@ public class IT_main extends Application
                             wins ++;
 
                             db.setStats(auth.getUiD(), 1, wins);
-
-
-
 
                         }
                     }
@@ -663,8 +664,6 @@ public class IT_main extends Application
 
                 }
             });
-
-
         }
     }
 
