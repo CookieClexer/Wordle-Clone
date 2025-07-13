@@ -184,8 +184,11 @@ public class IT_database // Class for all database related methods
 
 
                 ResultSet rs = stmt.executeQuery(sqlCheck);
+                int uID = rs.getInt("id");
 
                 System.out.printf("[New User] Id: %d | username: %s\n", rs.getInt("id"), rs.getString("username"));
+
+
 
 
                 if (rs.getInt("id") == 0) { // Check if there was a new id created for the user (If this is false, the registration did not work
@@ -195,6 +198,11 @@ public class IT_database // Class for all database related methods
                     System.out.printf("Registration was Successfully! (Database created user)\n");
                     regStatus = true;
                 }
+
+                conn.close();
+                createStats(uID);
+
+
 
             } catch (SQLException e) {
                 System.out.println(e.getMessage());
@@ -250,6 +258,40 @@ public class IT_database // Class for all database related methods
         return id;
     }
 
+    private void createStats(int uID)
+    {
+        try
+        {
+            conn = DriverManager.getConnection(url);
+            System.out.println("\nOpened database successfully (create stats)");
+
+
+
+            Statement stmt = conn.createStatement();
+
+            ResultSet mkNew = stmt.executeQuery("INSERT INTO stats (uid, wins, aguesses, games)\n" +
+                        "VALUES ('"+ uID +"', '0', '0', '0');");
+
+
+
+
+
+        } catch (SQLException e)
+        {
+            System.out.println(e.getMessage());
+        } finally
+        {
+            try {
+                if (conn != null) {
+                    conn.close();
+                    System.out.println("Closed database successfully (create stats)\n");
+                }
+            } catch (SQLException ex) {
+                System.out.println(ex.getMessage());
+            }
+        }
+    }
+
     public String getStats(int uID, int statType) //statType 0 = gamesplayed; statType 1 = wins; statType 2 = averageguesses;
     {
         String statValue = "";
@@ -269,8 +311,16 @@ public class IT_database // Class for all database related methods
             if (rs.getInt("sid") == 0)
             {
 
-                ResultSet mkNew = stmt.executeQuery("INSERT INTO stats (uid, wins, aguesses, games)\n" +
-                                                    "VALUES ('"+ uID +"', '0', '0', '0');");
+                conn.close();
+                createStats(uID);
+
+                conn = DriverManager.getConnection(url);
+
+                System.out.println("\nOpened database successfully (grab stats)");
+
+
+
+                stmt = conn.createStatement();
                 rs = stmt.executeQuery(sql);
             }
 
@@ -338,10 +388,18 @@ public class IT_database // Class for all database related methods
 
             if (rs.getInt("sid") == 0)
             {
+                conn.close();
+                createStats(uID);
 
-                ResultSet mkNew = stmt.executeQuery("INSERT INTO stats (uid, wins, aguesses, games)\n" +
-                        "VALUES ('"+ uID +"', '0', '0', '0');");
+                conn = DriverManager.getConnection(url);
+
+                System.out.println("\nOpened database successfully (set stats)");
+
+
+
+                stmt = conn.createStatement();
                 rs = stmt.executeQuery(sql);
+
             }
 
 
