@@ -5,7 +5,7 @@ import java.sql.*;
 public class IT_database
 {
     private Connection conn = null;
-    private String url = "jdbc:sqlite:../IT-Project/IT-Project/src/main/resources/com/itproject/itproject/IT.db";
+    private String url = "jdbc:sqlite:../IT-Project/IT-Project/src/main/java/com/itproject/itproject/IT.db"; // old = ../IT-Project/IT-Project/src/main/resources/com/itproject/itproject/IT.db
 
     public void opendb()
     {
