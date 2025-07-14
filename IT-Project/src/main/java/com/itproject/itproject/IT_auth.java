@@ -115,11 +115,13 @@ public class IT_auth
             username = usnField.getText();
             String pwdInput = pwdField.getText();
 
-            if (db.registration(username, pwdInput))
-                status_label.setText("Registration Successful! You can login now!");
-            else
-                status_label.setText("Registration failed! Try again later...");
-
+            if (username.isBlank() && !pwdInput.isBlank() && !username.isEmpty() && !pwdInput.isEmpty())
+            {
+                if (db.registration(username, pwdInput))
+                    status_label.setText("Registration Successful! You can login now!");
+                else
+                    status_label.setText("Registration failed! Try again later...");
+            }
         });
 
         confirm_button.setOnAction(e ->{
@@ -128,19 +130,19 @@ public class IT_auth
                 username = usnField.getText();
                 String pwdInput = pwdField.getText();
 
-                dataVerify(pwdInput);
 
 
-                if (authStatus)
-                {
-                    status_label.setText("");
-                    setUid();
-                    IT_main.MainScene.show(stage);
-                }
 
-                else
-                {
-                    status_label.setText("Invalid Login Data!");
+                if (username.isBlank() && !pwdInput.isBlank() && !username.isEmpty() && !pwdInput.isEmpty()) {
+                    dataVerify(pwdInput);
+
+                    if (authStatus) {
+                        status_label.setText("");
+                        setUid();
+                        IT_main.MainScene.show(stage);
+                    } else {
+                        status_label.setText("Invalid Login Data!");
+                    }
                 }
             } catch (IOException | InterruptedException ex)
             {

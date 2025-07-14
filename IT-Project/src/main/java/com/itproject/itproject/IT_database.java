@@ -66,7 +66,7 @@ public class IT_database // Class for all database related methods
 
         } catch (SQLException e) // If there is any database connection problem, blocking login request
         {
-            System.out.printf("Wrond Login-Data!\n");
+            System.out. printf("Wrond Login-Data!\n");
             check = false;
             System.out.println(e.getMessage());
 
