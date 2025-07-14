@@ -221,7 +221,7 @@ public class IT_database // Class for all database related methods
 
     }
 
-    public int searchUid(String usn)
+    public int searchUid(String usn) // Method to search the userID from the username
     {
         int id = 0;
         String sql = "SELECT * FROM users WHERE username = '"+ usn +"'";
@@ -257,7 +257,7 @@ public class IT_database // Class for all database related methods
         return id;
     }
 
-    private void createStats(int uID)
+    private void createStats(int uID) // Method to create a new db entry for Stats
     {
         try
         {
@@ -291,7 +291,7 @@ public class IT_database // Class for all database related methods
         }
     }
 
-    public String getStats(int uID, int statType) //statType 0 = gamesplayed; statType 1 = wins; statType 2 = averageguesses;
+    public String getStats(int uID, int statType) //statType 0 = gamesplayed; statType 1 = wins; statType 2 = averageguesses; // Method to get all stats
     {
         String statValue = "";
         String sql = "SELECT * FROM stats WHERE uid = "+ uID;
@@ -370,7 +370,7 @@ public class IT_database // Class for all database related methods
         return statValue;
     }
 
-    public void setStats(int uID, int statType, double value) //statType 0 = games; statType 1 = wins; statType 2 = averageguesses;
+    public void setStats(int uID, int statType, double value) //statType 0 = games; statType 1 = wins; statType 2 = averageguesses; // Method to set stats
     {
         String sql = "SELECT * FROM stats WHERE uid = "+ uID;
 
