@@ -1,9 +1,7 @@
 package com.itproject.itproject;
 
-import javafx.animation.ParallelTransition;
 import javafx.animation.PauseTransition;
 import javafx.animation.ScaleTransition;
-import javafx.animation.SequentialTransition;
 import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.geometry.Insets;
@@ -16,7 +14,6 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.transform.Scale;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -32,6 +29,8 @@ import java.util.concurrent.atomic.AtomicReference;
 
 public class IT_main extends Application
 {
+
+    //Load other Files
     static IT_auth auth = new IT_auth();
     static IT_constants constants = new IT_constants();
     static IT_api api = new IT_api();
@@ -43,6 +42,8 @@ public class IT_main extends Application
 
     @Override
     public void start(Stage primaryStage) {
+
+        //Set Title & Icon
         Image icon = new Image(Objects.requireNonNull(MainScene.class.getResource("icon.png")).toExternalForm());
         primaryStage.getIcons().add(icon);
         primaryStage.setTitle("IT-Project: Wordle");
@@ -51,7 +52,7 @@ public class IT_main extends Application
         auth.auth(primaryStage);
     }
 
-    public class MainScene {
+    public static class MainScene {
         public static void show(Stage stage) throws IOException, InterruptedException
         {
             System.out.printf("[Account-Data] UID: %d | Username: %s\n\n", auth.getUiD(), auth.getUsername());
@@ -252,14 +253,14 @@ public class IT_main extends Application
 
             // === End of UI-Declaration ===
 
-            back.setOnAction(event -> {
+            back.setOnAction(_ -> {
                 pane.getChildren().clear();
                 pane.setCenter(V_Game);
             });
 
 
 
-            stats.setOnAction(event -> {
+            stats.setOnAction(_ -> {
                 pane.getChildren().clear();
                 pane.setCenter(V_Statistics);
                 statUsn.setText(auth.getUsername());
@@ -268,12 +269,14 @@ public class IT_main extends Application
                 stat2stat.setText(String.format("%.2f", Double.parseDouble(db.getStats(auth.getUiD(), 2))));
             });
 
+            //Atomic Variables needed to be accessible from within Lambda Functions
             AtomicInteger total_guesses = new AtomicInteger();
             AtomicBoolean roundFinished = new AtomicBoolean(false);
             AtomicInteger numChar = new AtomicInteger(0);
 
 
-            backspace.setOnAction(actionEvent ->
+            //Removes 1 Letter from Input
+            backspace.setOnAction(_ ->
             {
                 if (!inputLabel.getText().trim().isEmpty() && pane.getChildren().contains(V_Game))
                 {
@@ -294,7 +297,8 @@ public class IT_main extends Application
             String[] listOfGuesses = new String[6];
             Arrays.fill(listOfGuesses, "");
 
-            enter.setOnAction(actionEvent ->
+            //Checks all Letters and checks if won
+            enter.setOnAction(_ ->
             {
                 if (!roundFinished.get() && pane.getChildren().contains(V_Game)) {
                     boolean actualWord;
@@ -309,7 +313,7 @@ public class IT_main extends Application
                             throw new RuntimeException(e);
                         }
 
-                        if (!wordInput.equals(wordToGuess.get())) // wenn nicht richtiges wort schau ob echtes wort
+                        if (!wordInput.equals(wordToGuess.get()))
                         {
                             System.out.print("WORD not GUESSED!\n");
                             boolean[] used = new boolean[5];
@@ -361,8 +365,8 @@ public class IT_main extends Application
                                         // Delay based on position
                                         PauseTransition delay = new PauseTransition(Duration.seconds(0.2 * finali)); // e.g., 0s, 0.2s, 0.4s, ...
 
-                                        delay.setOnFinished(e -> {
-                                            flipOut.setOnFinished(e2 -> {
+                                        delay.setOnFinished(_ -> {
+                                            flipOut.setOnFinished(_ -> {
                                                 guess_labels[guess_index].getStyleClass().add("correct_guess");
                                                 keys[keyMap.get(String.valueOf(wordInput.charAt(finali)))].getStyleClass().add("correct_guess");
                                                 flipIn.play();
@@ -393,8 +397,8 @@ public class IT_main extends Application
                                                 // Delay based on position
                                                 PauseTransition delay = new PauseTransition(Duration.seconds(0.2 * finali)); // e.g., 0s, 0.2s, 0.4s, ...
 
-                                                delay.setOnFinished(e -> {
-                                                    flipOut.setOnFinished(e2 -> {
+                                                delay.setOnFinished(_ -> {
+                                                    flipOut.setOnFinished(_ -> {
                                                         guess_labels[guess_index].getStyleClass().add("partial_correct_guess");
                                                         keys[keyMap.get(String.valueOf(wordInput.charAt(finali)))].getStyleClass().add("partial_correct_guess");
                                                         flipIn.play();
@@ -423,8 +427,8 @@ public class IT_main extends Application
                                     // Delay based on position
                                     PauseTransition delay = new PauseTransition(Duration.seconds(0.2 * finali)); // e.g., 0s, 0.2s, 0.4s, ...
 
-                                    delay.setOnFinished(e -> {
-                                        flipOut.setOnFinished(e2 -> {
+                                    delay.setOnFinished(_ -> {
+                                        flipOut.setOnFinished(_ -> {
                                             guess_labels[guess_index].getStyleClass().add("wrong_guess");
                                             keys[keyMap.get(String.valueOf(wordInput.charAt(finali)))].getStyleClass().add("wrong_guess");
                                             flipIn.play();
@@ -471,8 +475,8 @@ public class IT_main extends Application
                                 // Delay based on position
                                 PauseTransition delay = new PauseTransition(Duration.seconds(0.2 * finali));
 
-                                delay.setOnFinished(e -> {
-                                    flipOut.setOnFinished(e2 -> {
+                                delay.setOnFinished(_ -> {
+                                    flipOut.setOnFinished(_ -> {
                                         guess_labels[guess_index].getStyleClass().add("correct_guess");
                                         keys[keyMap.get(String.valueOf(wordInput.charAt(finali)))].getStyleClass().add("correct_guess");
                                         flipIn.play();
@@ -515,7 +519,7 @@ public class IT_main extends Application
                         //Set Labels depending on win condition
                         if (!won)
                         {
-                            infoLine1.setText("You have Lost!");
+                            infoLine1.setText("You have Lost! The word was: " + wordToGuess);
                             infoLine2.setText("Press Enter to play again!");
                         }
                         else
@@ -577,7 +581,7 @@ public class IT_main extends Application
                     int finalI = i;
 
                     //Every time, A key is pressed on the On-Screen Keyboard, add it to the input label
-                    keys[i].setOnAction(e ->
+                    keys[i].setOnAction(_ ->
                     {
                         int guess_index = 5 * total_guesses.get() + numChar.get();
                         if (guess_index <= 5 * total_guesses.get() + 4)
@@ -601,7 +605,7 @@ public class IT_main extends Application
                         else if(inputLabel.getText().length() < 5)
                         {
                             String inPrev = inputLabel.getText();
-                            inputLabel.setText(inPrev + String.valueOf(keysChar[finalI]));
+                            inputLabel.setText(inPrev + keysChar[finalI]);
                         }
                     });
                 }
@@ -644,7 +648,7 @@ public class IT_main extends Application
                             } else if(inputLabel.getText().length() < 5)
                             {
                                 String inPrev = inputLabel.getText();
-                                inputLabel.setText(inPrev + String.valueOf(keysChar[keyboardInput]));
+                                inputLabel.setText(inPrev + keysChar[keyboardInput]);
                             }
 
                         } catch (Exception e) {

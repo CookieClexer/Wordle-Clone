@@ -11,9 +11,9 @@ public class IT_api // Class for all api related methods
 {
     IT_constants constants = new IT_constants();
 
-    private String generateWord() throws IOException, InterruptedException // Method to generate a random word
+    private String generateWord()  // Method to generate a random word
     {
-        String randomWord = "0";
+        String randomWord;
 
         HttpClient client = HttpClient.newHttpClient(); // Creating new http client
         HttpRequest request = HttpRequest.newBuilder() // Creating new request builder
@@ -51,16 +51,14 @@ public class IT_api // Class for all api related methods
         Random rand = new Random();
         int rn = rand.nextInt(constants.localWordArraySize);
 
-        System.out.printf("API request (Word generation) failed! Taking words from local array...\n");
+        System.out.print("API request (Word generation) failed! Taking words from local array...\n");
 
-        String word = constants.localWordArray[rn];
-
-        return word;
+        return constants.localWordArray[rn];
     }
 
-    private boolean verifyWord(String inputWord) throws IOException, InterruptedException // Method to verify, if the user input is a valid word
+    private boolean verifyWord(String inputWord)  // Method to verify, if the user input is a valid word
     {
-        boolean validWord = false;
+        boolean validWord;
 
         HttpClient client = HttpClient.newHttpClient(); // Creating new http client
         HttpRequest request = HttpRequest.newBuilder() // Creating new request builder
@@ -74,15 +72,13 @@ public class IT_api // Class for all api related methods
             HttpResponse<String> randomBody = client.send(request, HttpResponse.BodyHandlers.ofString());
             String responseBody = randomBody.body();
 
-            if (responseBody.contains("No Definitions Found")) // Check if api returns "No Definitions Found"
-                validWord = false;
-            else
-                validWord = true;
+            // Check if api returns "No Definitions Found"
+            validWord = !responseBody.contains("No Definitions Found");
 
         } catch (IOException | InterruptedException e)
         {
             e.printStackTrace();
-            System.out.printf("API request (check word) failed! Bypass Check\n");
+            System.out.print("API request (check word) failed! Bypass Check\n");
 
             validWord = true;
         }
