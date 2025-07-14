@@ -515,7 +515,7 @@ public class IT_main extends Application
                         //Set Labels depending on win condition
                         if (!won)
                         {
-                            infoLine1.setText("You have Lost!");
+                            infoLine1.setText("You have Lost! The word was: " + wordToGuess);
                             infoLine2.setText("Press Enter to play again!");
                         }
                         else
