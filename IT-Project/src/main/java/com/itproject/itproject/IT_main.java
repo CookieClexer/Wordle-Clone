@@ -340,18 +340,20 @@ public class IT_main extends Application
                                     db.setStats(auth.getUiD(), 0, gamesPlayed);
                                 }
 
-                                for (int i = 0; i < 5; i++)
-                                {
-                                    // Save final copies for lambda use
-                                    final int finali = i;
+                                //Set all letters to not used
+                                boolean[] letterUsed = new boolean[5];
+                                Arrays.fill(letterUsed, false);
+
+                                // Check for letters at correct position
+                                for (int i = 0; i < 5; i++) {
                                     final int guess_index = 5 * total_guesses.get() + i;
 
-                                    // Place all letter in individual labels
-                                    guess_labels[guess_index].setText(String.valueOf(wordInput.charAt(finali)));
+                                    guess_labels[guess_index].setText(String.valueOf(wordInput.charAt(i)));
 
-                                    // Check for letter at correct location of word
-                                    if (wordInput.charAt(finali) == wordToGuess.get().charAt(finali))
-                                    {
+                                    if (wordInput.charAt(i) == wordToGuess.get().charAt(i)) {
+                                        letterUsed[i] = true;
+
+                                        // Mark green
                                         // Create invisible-out animation
                                         ScaleTransition flipOut = new ScaleTransition(Duration.seconds(0.2), guess_labels[guess_index]);
                                         flipOut.setFromX(1);
@@ -363,83 +365,95 @@ public class IT_main extends Application
                                         flipIn.setToX(1);
 
                                         // Delay based on position
-                                        PauseTransition delay = new PauseTransition(Duration.seconds(0.2 * finali)); // e.g., 0s, 0.2s, 0.4s, ...
+                                        PauseTransition delay = new PauseTransition(Duration.seconds(0.2 * i)); // e.g., 0s, 0.2s, 0.4s, ...
 
+                                        int finalI = i;
                                         delay.setOnFinished(_ -> {
                                             flipOut.setOnFinished(_ -> {
                                                 guess_labels[guess_index].getStyleClass().add("correct_guess");
-                                                keys[keyMap.get(String.valueOf(wordInput.charAt(finali)))].getStyleClass().add("correct_guess");
+                                                keys[keyMap.get(String.valueOf(wordInput.charAt(finalI)))].getStyleClass().add("correct_guess");
                                                 flipIn.play();
                                             });
                                             flipOut.play();
                                         });
 
-                                        used[i] = true;
-
                                         delay.play();
                                     }
-                                    else if (!guess_labels[guess_index].getStyleClass().contains("correct_guess"))
-                                    {
-                                        for (int k = 0; k < 5; k++)
-                                        {
-                                            if (wordInput.charAt(i) == wordToGuess.get().charAt(k) && !used[k])
-                                            {
-                                                // Create invisible-out animation
-                                                ScaleTransition flipOut = new ScaleTransition(Duration.seconds(0.2), guess_labels[guess_index]);
-                                                flipOut.setFromX(1);
-                                                flipOut.setToX(0);
+                                }
 
-                                                // Create visible-in animation
-                                                ScaleTransition flipIn = new ScaleTransition(Duration.seconds(0.2), guess_labels[guess_index]);
-                                                flipIn.setFromX(0);
-                                                flipIn.setToX(1);
+                                // Check for correct letters at wrong position
+                                for (int i = 0; i < 5; i++) {
+                                    final int guess_index = 5 * total_guesses.get() + i;
 
-                                                // Delay based on position
-                                                PauseTransition delay = new PauseTransition(Duration.seconds(0.2 * finali)); // e.g., 0s, 0.2s, 0.4s, ...
+                                    // Skip already green letters
+                                    if (wordInput.charAt(i) == wordToGuess.get().charAt(i)) {
+                                        continue;
+                                    }
 
-                                                delay.setOnFinished(_ -> {
-                                                    flipOut.setOnFinished(_ -> {
-                                                        guess_labels[guess_index].getStyleClass().add("partial_correct_guess");
-                                                        keys[keyMap.get(String.valueOf(wordInput.charAt(finali)))].getStyleClass().add("partial_correct_guess");
-                                                        flipIn.play();
-                                                    });
-                                                    flipOut.play();
-                                                });
-
-                                                delay.play();
-
-                                                used[k] = true;
-
-                                            }
+                                    boolean found = false;
+                                    for (int k = 0; k < 5; k++) {
+                                        if (!letterUsed[k] && wordInput.charAt(i) == wordToGuess.get().charAt(k)) {
+                                            letterUsed[k] = true;
+                                            found = true;
+                                            break;
                                         }
                                     }
 
-                                    // Create invisible-out animation
-                                    ScaleTransition flipOut = new ScaleTransition(Duration.seconds(0.2), guess_labels[guess_index]);
-                                    flipOut.setFromX(1);
-                                    flipOut.setToX(0);
+                                    if (found) {
+                                        // mark yellow
+                                        // Create invisible-out animation
+                                        ScaleTransition flipOut = new ScaleTransition(Duration.seconds(0.2), guess_labels[guess_index]);
+                                        flipOut.setFromX(1);
+                                        flipOut.setToX(0);
 
-                                    // Create visible-in animation
-                                    ScaleTransition flipIn = new ScaleTransition(Duration.seconds(0.2), guess_labels[guess_index]);
-                                    flipIn.setFromX(0);
-                                    flipIn.setToX(1);
+                                        // Create visible-in animation
+                                        ScaleTransition flipIn = new ScaleTransition(Duration.seconds(0.2), guess_labels[guess_index]);
+                                        flipIn.setFromX(0);
+                                        flipIn.setToX(1);
 
-                                    // Delay based on position
-                                    PauseTransition delay = new PauseTransition(Duration.seconds(0.2 * finali)); // e.g., 0s, 0.2s, 0.4s, ...
+                                        // Delay based on position
+                                        PauseTransition delay = new PauseTransition(Duration.seconds(0.2 * i)); // e.g., 0s, 0.2s, 0.4s, ...
 
-                                    delay.setOnFinished(_ -> {
-                                        flipOut.setOnFinished(_ -> {
-                                            guess_labels[guess_index].getStyleClass().add("wrong_guess");
-                                            keys[keyMap.get(String.valueOf(wordInput.charAt(finali)))].getStyleClass().add("wrong_guess");
-                                            flipIn.play();
+                                        int finalI = i;
+                                        delay.setOnFinished(_ -> {
+                                            flipOut.setOnFinished(_ -> {
+                                                guess_labels[guess_index].getStyleClass().add("partial_correct_guess");
+                                                keys[keyMap.get(String.valueOf(wordInput.charAt(finalI)))].getStyleClass().add("partial_correct_guess");
+                                                flipIn.play();
+                                            });
+                                            flipOut.play();
                                         });
-                                        flipOut.play();
-                                    });
 
-                                    delay.play();
+                                        delay.play();
+                                    } else {
+                                        // mark grey / wrong
+                                        // Create invisible-out animation
+                                        ScaleTransition flipOut = new ScaleTransition(Duration.seconds(0.2), guess_labels[guess_index]);
+                                        flipOut.setFromX(1);
+                                        flipOut.setToX(0);
 
+                                        // Create visible-in animation
+                                        ScaleTransition flipIn = new ScaleTransition(Duration.seconds(0.2), guess_labels[guess_index]);
+                                        flipIn.setFromX(0);
+                                        flipIn.setToX(1);
 
+                                        // Delay based on position
+                                        PauseTransition delay = new PauseTransition(Duration.seconds(0.2 * i)); // e.g., 0s, 0.2s, 0.4s, ...
+
+                                        int finalI1 = i;
+                                        delay.setOnFinished(_ -> {
+                                            flipOut.setOnFinished(_ -> {
+                                                guess_labels[guess_index].getStyleClass().add("wrong_guess");
+                                                keys[keyMap.get(String.valueOf(wordInput.charAt(finalI1)))].getStyleClass().add("wrong_guess");
+                                                flipIn.play();
+                                            });
+                                            flipOut.play();
+                                        });
+
+                                        delay.play();
+                                    }
                                 }
+
                                 total_guesses.getAndIncrement();
 
                                 Arrays.fill(used, false);

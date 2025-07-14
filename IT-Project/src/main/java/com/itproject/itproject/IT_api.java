@@ -41,6 +41,7 @@ public class IT_api // Class for all api related methods
             randomWord = generateLocal(); // Use local generated word
         }
 
+        randomWord = "ulpan";
         randomWord = randomWord.toUpperCase();
 
         return randomWord;
