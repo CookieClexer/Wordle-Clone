@@ -8,18 +8,18 @@ import javafx.stage.Stage;
 public class IT_constants // Class which contains often used constant values
 {
     public static final double wW = 1280; // windowWidth
-    public static final double wH = 900; // windowHeigth
+    public static final double wH = 900; // windowHeight
 
-    public static final String[] localWordArray = {
+    public final String[] localWordArray = {
             "apple", "zebra", "flute", "crisp", "glide", "blown", "hatch", "vivid", "quest", "jolly",
             "noble", "spice", "raven", "latch", "swirl", "plump", "grind", "witty", "knack", "troop",
             "badge", "fjord", "scoop", "trick", "ounce", "pearl", "gleam", "sweat", "brisk", "lunar",
             "dizzy", "shiny", "chalk", "quirk", "spine", "float", "blush", "pride", "twist", "dwell",
             "boast", "flock", "mimic", "beard", "reign", "pouch", "skull", "amber", "creek", "spore"}; // Local word array (if api is not connected)
 
-    public static final int localWordArraySize = localWordArray.length; // Length of local word array
+    public final int localWordArraySize = localWordArray.length; // Length of local word array
 
-    public static final void setSize(Stage st) { // Method to set a constant window-size and position
+    public void setSize(Stage st) { // Method to set a constant window-size and position
         st.setWidth(wW);
         st.setHeight(wH);
 

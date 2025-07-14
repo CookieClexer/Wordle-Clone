@@ -31,10 +31,7 @@ public class IT_auth
         return username;
     }
 
-    public void setAuthStatus(boolean logged) { authStatus = logged; }
-    public boolean getAuthStatus() { return authStatus; }
-
-    public int getUiD() { return uid; };
+    public int getUiD() { return uid; }
     private void setUid()
     {
         uid = db.searchUid(username);
@@ -111,11 +108,12 @@ public class IT_auth
 
         login_pane.setCenter(V1);
 
-        register_button.setOnAction(event ->{
+        register_button.setOnAction(_ ->{
             username = usnField.getText();
             String pwdInput = pwdField.getText();
 
-            if (username.isBlank() && !pwdInput.isBlank() && !username.isEmpty() && !pwdInput.isEmpty())
+            if
+            (!username.isBlank() && !pwdInput.isBlank())
             {
                 if (db.registration(username, pwdInput))
                     status_label.setText("Registration Successful! You can login now!");
@@ -124,7 +122,7 @@ public class IT_auth
             }
         });
 
-        confirm_button.setOnAction(e ->{
+        confirm_button.setOnAction(_ ->{
             try
             {
                 username = usnField.getText();
@@ -133,7 +131,7 @@ public class IT_auth
 
 
 
-                if (username.isBlank() && !pwdInput.isBlank() && !username.isEmpty() && !pwdInput.isEmpty()) {
+                if (!username.isBlank() && !pwdInput.isBlank()) {
                     dataVerify(pwdInput);
 
                     if (authStatus) {
