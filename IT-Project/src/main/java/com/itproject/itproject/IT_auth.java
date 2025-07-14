@@ -66,7 +66,7 @@ public class IT_auth
         Label status_label = new Label();
         TextField usnField = new TextField();
         PasswordField pwdField = new PasswordField();
-        Button confirm_button = new Button("Confirm");
+        Button confirm_button = new Button("Login");
         Button register_button = new Button("+ New Account");
 
         HBox H1 = new HBox(login_label);
