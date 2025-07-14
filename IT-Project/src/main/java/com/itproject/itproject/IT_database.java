@@ -6,7 +6,7 @@ import java.util.Objects;
 public class IT_database // Class for all database related methods
 {
     private Connection conn = null;
-    private String url = "jdbc:sqlite:" + Objects.requireNonNull(IT_main.MainScene.class.getResource("IT.db")) ; // Location of Database (Needs to be changed if database files is moved!)
+    private final String url = "jdbc:sqlite:" + Objects.requireNonNull(IT_main.MainScene.class.getResource("IT.db")) ; // Location of Database (Needs to be changed if database files is moved!)
 
     public void opendb() // Method to check whether database is found and connected
     {
@@ -41,7 +41,7 @@ public class IT_database // Class for all database related methods
 
     public boolean checkData(String usn, String pwd) // Method to verify the login information provided by the user
     {
-        boolean check = false;
+        boolean check;
         String sql = "SELECT * FROM users WHERE username = '"+ usn +"'"; // Username to find the correct account
 
         try
@@ -60,13 +60,13 @@ public class IT_database // Class for all database related methods
             }
             else // If the password or username provided, are incorrect
             {
-                System.out.printf("Wrond Login-Data!\n");
+                System.out.print("Wrong Login-Data!\n");
                 check = false;
             }
 
         } catch (SQLException e) // If there is any database connection problem, blocking login request
         {
-            System.out. printf("Wrond Login-Data!\n");
+            System.out. print("Wrong Login-Data!\n");
             check = false;
             System.out.println(e.getMessage());
 
@@ -119,7 +119,7 @@ public class IT_database // Class for all database related methods
 
     }
 
-    private boolean secureReg(String username) // Method to check if there is already an user existing by the inputted name
+    private boolean secureReg(String username) // Method to check if there is already a user existing by the inputted name
     {
         boolean secure = false;
         String sql = "SELECT * FROM users WHERE username = '"+ username +"'";
@@ -138,13 +138,12 @@ public class IT_database // Class for all database related methods
 
 
             if (rs.getInt("id") != 0) {
-                System.out.printf("[secureReg] There is already an user by this name!\n");
-                secure = false;
+                System.out.print("[secureReg] There is already an user by this name!\n");
             }
 
             if (rs.getInt("id") == 0)
             {
-                System.out.printf("[secureReg] No existing user found\n");
+                System.out.print("[secureReg] No existing user found\n");
                 secure = true;
             }
 
@@ -172,7 +171,7 @@ public class IT_database // Class for all database related methods
 
         String sqlCheck = "SELECT * FROM users WHERE username = '" + username + "'";
 
-        if (secureReg(username)) { // Check if there is already an user by this name
+        if (secureReg(username)) { // Check if there is already a user by this name
             registerAccount(username, password); // Create new user with inputted username and password
 
             try {
@@ -192,10 +191,10 @@ public class IT_database // Class for all database related methods
 
 
                 if (rs.getInt("id") == 0) { // Check if there was a new id created for the user (If this is false, the registration did not work
-                    System.out.printf("Registration Failed! (Database created user)\n");
+                    System.out.print("Registration Failed! (Database created user)\n");
                 }
                 {
-                    System.out.printf("Registration was Successfully! (Database created user)\n");
+                    System.out.print("Registration was Successfully! (Database created user)\n");
                     regStatus = true;
                 }
 
@@ -269,7 +268,7 @@ public class IT_database // Class for all database related methods
 
             Statement stmt = conn.createStatement();
 
-            ResultSet mkNew = stmt.executeQuery("INSERT INTO stats (uid, wins, aguesses, games)\n" +
+            stmt.executeQuery("INSERT INTO stats (uid, wins, aguesses, games)\n" +
                         "VALUES ('"+ uID +"', '0', '0', '0');");
 
 
@@ -345,7 +344,7 @@ public class IT_database // Class for all database related methods
                     break;
                 default:
                     statValue = "0";
-                    System.out.printf("Returning 0 cuz no entry\n");
+                    System.out.print("Returning 0 cuz no entry\n");
                     break;
             }
 
@@ -426,7 +425,7 @@ public class IT_database // Class for all database related methods
                     System.out.printf("New average guesses: %s\n", rs.getString("aguesses"));
                     break;
                 default:
-                    System.out.printf("Invalid statype\n");
+                    System.out.print("Invalid statype\n");
                     break;
             }
 
