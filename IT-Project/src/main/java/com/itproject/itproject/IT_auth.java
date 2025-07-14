@@ -115,7 +115,7 @@ public class IT_auth
             username = usnField.getText();
             String pwdInput = pwdField.getText();
 
-            if (username.isBlank() && !pwdInput.isBlank() && !username.isEmpty() && !pwdInput.isEmpty())
+            if (!username.isBlank() && !pwdInput.isBlank())
             {
                 if (db.registration(username, pwdInput))
                     status_label.setText("Registration Successful! You can login now!");
@@ -133,7 +133,7 @@ public class IT_auth
 
 
 
-                if (username.isBlank() && !pwdInput.isBlank() && !username.isEmpty() && !pwdInput.isEmpty()) {
+                if (!username.isBlank() && !pwdInput.isBlank()) {
                     dataVerify(pwdInput);
 
                     if (authStatus) {
