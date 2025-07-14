@@ -47,7 +47,7 @@ public class IT_auth
     }
 
 
-    public void auth(Stage stage) // function that takes the user login info
+    public void auth(Stage stage) // Method for logging in
     {
 
         BorderPane login_pane = new BorderPane();
